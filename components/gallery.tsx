@@ -12,7 +12,7 @@ const slides: { id: "live" | LiveKind; ru: string; en: string }[] = [
   { id: "protein", ru: "Cas9 смыкается на ДНК и режет", en: "Cas9 clamps DNA and cuts" },
   { id: "repair", ru: "Разрыв ДНК и его репарация", en: "DNA break and its repair" },
   { id: "blood", ru: "Кровоток: наночастицы и эритроциты", en: "Bloodstream: nanoparticles and red cells" },
-  { id: "crop", ru: "Редактирование растений", en: "Plant genome editing" },
+  { id: "offtarget", ru: "Поиск мишени: on-target и off-target", en: "Target search: on-target vs off-target" },
 ];
 export function Gallery({ locale }: { locale: Locale }) {
   const [index, setIndex] = useState(0);

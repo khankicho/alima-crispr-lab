@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type * as ThreeNS from "three";
 
-export type LiveKind = "cell" | "protein" | "blood" | "repair" | "crop";
+export type LiveKind = "cell" | "protein" | "blood" | "repair" | "offtarget";
 
 type T3 = typeof ThreeNS;
 type Built = { root: ThreeNS.Object3D; update: (t: number) => void; cam?: [number, number, number] };
@@ -295,60 +295,75 @@ function buildRepair(THREE: T3, tex: ThreeNS.Texture): Built {
   };
 }
 
-function buildCrop(THREE: T3, tex: ThreeNS.Texture): Built {
+function buildOfftarget(THREE: T3, tex: ThreeNS.Texture): Built {
   const root = new THREE.Group();
-  const r = rng(77);
-  const tomato = (c: string) => {
-    const geo = blobGeo(THREE, 1.7, 3, 0.02, 1.2, r() * 9, [1, 0.8, 1]);
-    const p = geo.attributes.position;
-    const v = new THREE.Vector3();
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i);
-      const a = Math.atan2(v.z, v.x);
-      const k = 1 + 0.05 * Math.cos(a * 5) * (1 - Math.abs(v.y) / 1.7);
-      p.setXYZ(i, v.x * k, v.y, v.z * k);
-    }
-    geo.computeVertexNormals();
+  const cols = ["#4c8dff", "#ff5c8a", "#3ddc84", "#ffb547"];
+  const strandA = mat(THREE, "#7ff3e4", { emissive: "#0f766e", emissiveIntensity: 0.5 });
+  const strandB = mat(THREE, "#8fb8ff", { emissive: "#1e3a8a", emissiveIntensity: 0.5 });
+  const rungMats = cols.map((c) => mat(THREE, c, { emissive: c, emissiveIntensity: 0.3 }));
+  const helix = (len: number, turns: number, radius: number, pairs: number) => {
     const g = new THREE.Group();
-    g.add(new THREE.Mesh(geo, mat(THREE, c, { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, emissive: c, emissiveIntensity: 0.06 })));
-    const sm = mat(THREE, "#3e8a2a", { roughness: 0.5 });
-    for (let k = 0; k < 6; k++) {
-      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.1, 8), sm);
-      const a = (k / 6) * Math.PI * 2;
-      leaf.position.set(Math.cos(a) * 0.45, 1.3, Math.sin(a) * 0.45);
-      leaf.rotation.set(Math.sin(a) * 1.35, 0, -Math.cos(a) * 1.35);
-      g.add(leaf);
+    const curve = (ph: number) => new THREE.CatmullRomCurve3(Array.from({ length: 100 }, (_, i) => { const t = i / 99; const a = t * turns * Math.PI * 2 + ph; return new THREE.Vector3(t * len - len / 2, Math.cos(a) * radius, Math.sin(a) * radius); }));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve(0), 260, 0.1, 8), strandA));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve(2.45), 260, 0.1, 8), strandB));
+    const rung = new THREE.CylinderGeometry(0.05, 0.05, 1, 6);
+    for (let i = 0; i < pairs; i++) {
+      const t = (i + 0.5) / pairs, a = t * turns * Math.PI * 2, x = t * len - len / 2;
+      const p1 = new THREE.Vector3(x, Math.cos(a) * radius, Math.sin(a) * radius);
+      const p2 = new THREE.Vector3(x, Math.cos(a + 2.45) * radius, Math.sin(a + 2.45) * radius);
+      const d = p2.clone().sub(p1);
+      const m = new THREE.Mesh(rung, rungMats[i % 4]);
+      m.scale.y = d.length();
+      m.position.copy(p1.clone().add(p2).multiplyScalar(0.5));
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+      g.add(m);
     }
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.8, 8), sm);
-    stem.position.y = 1.65;
-    g.add(stem);
     return g;
   };
-  const items = ([[0, -0.6, 1, 1.25, "#d8261b"], [-4.2, -1.2, -1.5, 1.0, "#c81e18"], [4.1, -1.0, -1, 1.05, "#e0321e"], [-2.0, 2.4, -4, 0.9, "#b81a16"], [2.6, 2.6, -5, 0.85, "#cc2a18"]] as const).map(([x, y, z, s, c], i) => {
-    const t = tomato(c);
-    t.position.set(x, y, z);
-    t.scale.setScalar(s);
-    root.add(t);
-    return { t, y, i };
+  // three genomic loci: the on-target one in front, two off-target look-alikes behind
+  const rows = [
+    { y: 0.4, z: 1, site: 0.15, ok: true },
+    { y: -2.8, z: -4, site: -0.35, ok: false },
+    { y: 3.4, z: -7, site: 0.45, ok: false },
+  ].map((r) => {
+    const h = helix(26, 3.4, 0.85, 64);
+    h.position.set(0, r.y, r.z);
+    h.rotation.x = 0.35;
+    root.add(h);
+    const glow = glowSprite(THREE, tex, r.ok ? "#3dffa0" : "#ff4d6d", r.ok ? 3.2 : 2.4, 0);
+    glow.position.set(r.site * 26, r.y, r.z + 0.6);
+    root.add(glow);
+    return { ...r, glow };
   });
-  // a small DNA ring with an edited (glowing) site orbiting the fruit
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.05, 8, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color("#5eead4").multiplyScalar(1.4), transparent: true, opacity: 0.6 }));
-  ring.rotation.x = Math.PI / 2.4;
-  root.add(ring);
-  const edit = glowSprite(THREE, tex, "#fde047", 1.1, 1);
-  root.add(edit);
-  root.add(motes(THREE, tex, 120, "#ffe2b0", [28, 14, 10], 12));
+  // Cas9 scanner: a glowing ring with a lobed body that slides along the front locus
+  const scanner = new THREE.Group();
+  scanner.add(new THREE.Mesh(blobGeo(THREE, 1.25, 2, 0.12, 2.2, 3, [1, 1.1, 0.9]), mat(THREE, "#a78bfa", { transparent: true, opacity: 0.55, roughness: 0.15, depthWrite: false, emissive: "#4c1d95", emissiveIntensity: 0.6 })));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.05, 10, 80), new THREE.MeshBasicMaterial({ color: new THREE.Color("#5eead4").multiplyScalar(1.5) }));
+  ring.rotation.y = Math.PI / 2;
+  scanner.add(ring);
+  scanner.add(glowSprite(THREE, tex, "#c4b5fd", 4, 0.5));
+  scanner.position.set(-12, rows[0].y, rows[0].z);
+  root.add(scanner);
+  root.add(motes(THREE, tex, 160, "#9cc4ff", [30, 16, 16], 21));
+  root.rotation.z = -0.08;
   return {
     root,
     update(t) {
-      items.forEach(({ t: g, y, i }) => {
-        g.position.y = y + Math.sin(t * 0.8 + i) * 0.18;
-        g.rotation.y = t * 0.25 + i;
-      });
-      const a = t * 0.5;
-      const p = new THREE.Vector3(Math.cos(a) * 5.5, Math.sin(a) * 5.5, 0).applyEuler(ring.rotation);
-      edit.position.copy(p);
-      edit.material.opacity = 0.7 + Math.sin(t * 3) * 0.3;
+      const cyc = (t % 10) / 10;
+      // scan from left to the on-target site, pause and "cut", then restart
+      const target = rows[0].site * 26;
+      const scanEnd = 0.55;
+      const x = cyc < scanEnd ? -12 + (target + 12) * (cyc / scanEnd) : target;
+      scanner.position.x = x;
+      scanner.position.y = rows[0].y + Math.sin(t * 2) * 0.05;
+      ring.scale.setScalar(1 + Math.sin(t * 6) * 0.06);
+      // on-target lights up when Cas9 arrives
+      const hit = cyc > scanEnd ? Math.min(1, (cyc - scanEnd) / 0.08) * (cyc > 0.92 ? (1 - cyc) / 0.08 : 1) : 0;
+      rows[0].glow.material.opacity = hit;
+      // off-target sites flicker faintly: they are tested and rejected
+      rows[1].glow.material.opacity = 0.25 + 0.25 * Math.max(0, Math.sin(t * 2.3));
+      rows[2].glow.material.opacity = 0.2 + 0.2 * Math.max(0, Math.sin(t * 1.7 + 1));
+      root.rotation.y = Math.sin(t * 0.2) * 0.18;
     },
   };
 }
@@ -358,7 +373,7 @@ const BUILDERS: Record<LiveKind, (THREE: T3, tex: ThreeNS.Texture) => Built> = {
   protein: buildProtein,
   blood: buildBlood,
   repair: buildRepair,
-  crop: buildCrop,
+  offtarget: buildOfftarget,
 };
 
 const TINT: Record<LiveKind, [number, number]> = {
@@ -366,7 +381,7 @@ const TINT: Record<LiveKind, [number, number]> = {
   protein: [0xa78bfa, 0x0e0a24],
   blood: [0xff5c7a, 0x1a0508],
   repair: [0xffa94d, 0x1a0d06],
-  crop: [0x9dff6a, 0x08140a],
+  offtarget: [0x5ab0ff, 0x060d1a],
 };
 
 /** Live three.js scene for a gallery slide: lazy-loaded, paused offscreen, static under reduced motion. */
