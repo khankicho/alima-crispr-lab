@@ -1,6 +1,6 @@
 # CRISPR AI Lab
 
-Developed by [@qoyasal](https://t.me/qoyasal) Alima Assylkhan — магистрант по биологии (Cell Biology and Cell Technologies, 2026–2027).
+Developed by [@qoyasaI](https://t.me/qoyasaI) Alima Assylkhan — магистрант по биологии (Cell Biology and Cell Technologies, 2026–2027).
 
 Научно-образовательный ресурс о редактировании генома CRISPR/Cas9: теория, кейсы применения, иллюстративная симуляция и панель анализа. Техническое задание — в `TZ.md`.
 

@@ -1,7 +1,7 @@
 /** Site author credit. Set PORTFOLIO_URL once the portfolio page is published. */
 export const AUTHOR = {
-  handle: "@qoyasal",
-  telegram: "https://t.me/qoyasal",
+  handle: "@qoyasaI",
+  telegram: "https://t.me/qoyasaI",
   name: { ru: "Алима Асылхан", en: "Alima Assylkhan" },
   role: { ru: "магистрант по биологии", en: "Master's student in Biology" },
   email: "kanalbaialima@gmail.com",
