@@ -2,7 +2,7 @@
 export const AUTHOR = {
   handle: "@qoyasal",
   telegram: "https://t.me/qoyasal",
-  name: { ru: "Алима Ассылхан", en: "Alima Assylkhan" },
+  name: { ru: "Алима Асылхан", en: "Alima Assylkhan" },
   role: { ru: "магистрант по биологии", en: "Master's student in Biology" },
   email: "kanalbaialima@gmail.com",
 } as const;

@@ -191,7 +191,7 @@ const TEXT = {
       {
         id: "team",
         title: "Authors and materials",
-        list: ["Group M1505-15, topic 3. Master's students: A. Asan, B. Dairabek, A. Asylkhan, T. Myrzatai."],
+        list: ["Group M1505-15, topic 3. Master's students: A. Asan, B. Dairabek, A. Assylkhan, T. Myrzatai."],
       },
     ] as Block[],
   },
