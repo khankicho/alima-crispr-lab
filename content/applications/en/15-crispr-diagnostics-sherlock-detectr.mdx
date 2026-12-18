@@ -1,0 +1,34 @@
+---
+title: "CRISPR-Based Nucleic Acid Diagnostics (SHERLOCK and DETECTR)"
+summary: "Harnessing target-activated collateral cleavage of Cas13a and Cas12a nucleases coupled with isothermal amplification for attomolar, single-base-specific pathogen and mutation detection."
+order: 15
+---
+
+| Parameter | Details |
+|---|---|
+| **Category** | Research & Clinical Diagnostics |
+| **Target** | Viral RNA/DNA (Zika, Dengue, HPV16/18), bacterial genomes, and human cancer mutations[^1][^2] |
+| **Editing type** | Non-editing diagnostic readout via collateral *trans*-cleavage of fluorophore-quencher reporters by **Cas13a (SHERLOCK)** or **Cas12a (DETECTR)**[^1][^2] |
+| **Delivery** | In vitro cell-free diagnostic reaction (isothermal RPA amplification + RNP + lateral-flow/fluorescent reporter)[^1][^2] |
+| **Status** | Validated diagnostic platforms (research and point-of-care assay development)[^1][^2] |
+| **Primary sources** | DOI: 10.1126/science.aam9321; DOI: 10.1126/science.aar6245 |
+
+## Scientific Context
+
+Rapid, portable molecular diagnostics require both attomolar sensitivity (typically achieved by PCR in centralized laboratories) and single-nucleotide specificity to distinguish closely related viral strains or tumor mutations. Unlike Cas9, certain Class 2 effectors—Type VI **Cas13a** and Type V **Cas12a**—display a remarkable biochemical property called **collateral cleavage**: once the enzyme binds its specific target nucleic acid, its catalytic site becomes hyper-activated and indiscriminately cleaves nearby single-stranded RNA (Cas13a) or single-stranded DNA (Cas12a) molecules in solution[^1][^2].
+
+## Mechanism and Design
+
+- **SHERLOCK** (*Specific High-Sensitivity Enzymatic Reporter UnLOCKing*, Gootenberg et al., 2017) pairs isothermal recombinase polymerase amplification (RPA) and T7 transcription with *Leptotrichia wadei* **Cas13a**[^1]. Upon binding complementary target RNA, Cas13a's collateral RNase activity cleaves quenched fluorescent RNA reporters, generating a bright optical or paper-strip readout[^1].
+- **DETECTR** (*DNA Endonuclease-Targeted CRISPR Trans Reporter*, Chen et al., 2018) couples RPA with *Lachnospiraceae bacterium* **Cas12a**[^2]. Target dsDNA recognition triggers indiscriminate single-stranded DNase *trans*-cleavage of a fluorescent ssDNA reporter without requiring a transcription step[^2].
+
+## Results
+
+SHERLOCK achieved **attomolar sensitivity** (detecting single RNA/DNA molecules per microliter), distinguished closely related Zika and Dengue viral strains with single-base-pair mismatch resolution, identified bacterial pathogens and antibiotic resistance markers, and worked even after freeze-drying onto paper strips[^1]. DETECTR rapidly detected human papillomavirus types HPV16 and HPV18 directly from clinical patient swabs with high accuracy in approximately one hour at isothermal temperatures[^2].
+
+## Limitations and Considerations
+
+Achieving attomolar sensitivity still depends on an upstream pre-amplification step (such as RPA or LAMP), which adds complexity and carry-over contamination risk if tubes are opened between amplification and CRISPR detection[^1][^2]. Additionally, collateral cleavage of a single reporter channel limits straightforward one-pot multiplexing unless orthogonal Cas orthologs with distinct cleavage preferences are combined.
+
+[^1]: Gootenberg et al. (2017). Nucleic acid detection with CRISPR-Cas13a/C2c2. *Science* 356:438-442. DOI: [10.1126/science.aam9321](https://doi.org/10.1126/science.aam9321)
+[^2]: Chen et al. (2018). CRISPR-Cas12a target binding unleashes indiscriminate single-stranded DNase activity. *Science* 360:436-439. DOI: [10.1126/science.aar6245](https://doi.org/10.1126/science.aar6245)

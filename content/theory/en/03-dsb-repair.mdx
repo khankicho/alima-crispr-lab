@@ -1,0 +1,59 @@
+---
+title: "DNA Double-Strand Break Repair Pathways"
+summary: "How mammalian cells resolve Cas9-induced double-strand breaks through NHEJ, MMEJ, HDR, and SSA, how 53BP1 and BRCA1 govern cell-cycle pathway choice, and why HDR fails in quiescent cells."
+order: 3
+---
+
+## Genome Editing Is Executed by Host Repair Machinery
+
+A common misconception is that Cas9 directly "writes" new genetic sequences into the genome. In standard nuclease-mediated editing, Cas9 performs only one biochemical act: generating a targeted double-strand break (DSB)[^1]. Every resulting sequence change—whether a small insertion or deletion (indel), a precise templated substitution, or an unintended megabase-scale rearrangement—is synthesized by the host cell's endogenous DNA damage response (DDR) and DSB repair pathways[^1][^2][^7].
+
+In somatic mammalian cells, four principal pathways compete to resolve a Cas9-induced DSB: **classical non-homologous end joining (c-NHEJ)**, **microhomology-mediated end joining (MMEJ, also termed alternative end joining or theta-mediated end joining)**, **homology-directed repair (HDR / homologous recombination)**, and **single-strand annealing (SSA)**[^1][^2]. The balance among these four pathways is tightly regulated by DNA end resection, chromatin state, flanking sequence microhomology, and the phase of the cell cycle[^1][^2].
+
+## Classical Non-Homologous End Joining (c-NHEJ)
+
+Classical NHEJ is the predominant, fastest, and most broadly active DSB repair pathway in mammalian cells, operating throughout the entire cell cycle (G0, G1, S, and G2)[^1][^2]. Repair initiates within seconds when the ring-shaped **Ku70–Ku80 heterodimer** binds the exposed DNA ends, shielding them from nucleolytic resection and recruiting the catalytic subunit of DNA-dependent protein kinase (**DNA-PKcs**)[^1][^2]. When ends are compatible, the **XRCC4–XLF–DNA Ligase IV** complex directly ligates them back together; when ends require processing, accessory factors such as Artemis and DNA polymerases μ and λ trim or fill in a few nucleotides prior to ligation[^1][^2].
+
+In CRISPR-Cas9 editing, error-free re-ligation restores the original protospacer and PAM, allowing persistent Cas9–sgRNA complexes to re-cleave the site repeatedly until a small insertion (frequently a +1 bp templated insertion from a 1-nucleotide staggered RuvC cut) or small deletion (typically 1–10 bp) disrupts the target sequence and terminates further cutting[^5][^6]. Because reading-frame shifts of +1 or −1/2 nucleotides introduce premature termination codons, c-NHEJ is the workhorse pathway for targeted gene knockouts[^4][^5].
+
+## Microhomology-Mediated End Joining (MMEJ)
+
+When a DSB undergoes **short-range 5'-to-3' end resection**—initiated by the MRE11–RAD50–NBS1 (MRN) complex together with **CtIP**—short single-stranded 3' overhangs (roughly 15–100 nucleotides) are exposed[^1][^2]. If short complementary motifs of 2 to 25 base pairs (microhomologies) exist on opposite sides of the break, they can anneal to bridge the DSB[^1][^5]. Non-homologous 3' flaps are trimmed, DNA polymerase theta (**Pol θ / POLQ**) fills in the remaining gaps, and DNA Ligase III (or Ligase I) seals the nicks[^1].
+
+MMEJ is intrinsically mutagenic because it obligatorily deletes one copy of the microhomology and all intervening DNA between the two microhomologous patches[^1][^5]. Far from producing purely random mutations, however, large-scale profiling studies behind the inDelphi and FORECasT models demonstrated that MMEJ generates highly reproducible, sequence-predictable deletion spectra determined primarily by the positions and lengths of local microhomologies flanking the cut site[^5][^6]. In many loci, MMEJ deletions account for a substantial fraction of template-free editing outcomes and can even be harnessed intentionally to correct frameshift or microduplication alleles without a donor template[^5][^6].
+
+## Homology-Directed Repair (HDR) and Single-Strand Annealing (SSA)
+
+When precise nucleotide substitutions or targeted transgene insertions are desired, editors supply an exogenous **donor template** (a single-stranded oligodeoxynucleotide, ssODN, or double-stranded DNA carrying homology arms) to engage **homology-directed repair (HDR)**[^1][^4]. Canonical homologous recombination requires **extensive 5'-to-3' end resection** catalyzed by EXO1 or DNA2–BLM helicase, generating long 3' single-stranded DNA tails coated first by RPA and then by the **RAD51** recombinase nucleoprotein filament[^1][^2]. Assisted by BRCA2, RAD51 invades the homologous duplex (physiologically the sister chromatid, or experimentally the donor template) to form a displacement loop (D-loop), enabling high-fidelity DNA synthesis across the break[^1][^2].
+
+If extensive end resection exposes longer homologous repeats (typically tens to hundreds of base pairs) flanking the break in the same orientation, the cell can instead channel the break into **single-strand annealing (SSA)**[^1]. Mediated by RAD52 and the XPF–ERCC1 endonuclease rather than RAD51, SSA anneals the long flanking repeats and excises all intervening sequence, producing large, strictly mutagenic deletions[^1].
+
+## Cell-Cycle Regulation and the 53BP1–BRCA1 Antagonism
+
+The decisive regulatory fork separating c-NHEJ from resection-dependent pathways (MMEJ, HDR, SSA) is controlled by an antagonistic molecular switch between **53BP1** and **BRCA1** coupled to cyclin-dependent kinase (CDK) activity across the cell cycle[^1][^2][^3].
+
+In **G0 and G1 phases**, CDK1/CDK2 activity is low, CtIP remains unphosphorylated and largely inactive, and **53BP1**—recruited to damaged chromatin via histone modifications—assembles downstream effectors (such as RIF1 and the shieldin complex) that physically block 5'-to-3' DNA end resection[^1][^2][^3]. By preserving blunt or minimally processed ends, 53BP1 actively enforces repair by c-NHEJ and prevents catastrophic chromosomal rearrangements that would arise if cells attempted homologous recombination without an available sister chromatid[^1][^2][^3].
+
+As cells enter **S and G2 phases**, rising CDK activity phosphorylates CtIP and promotes **BRCA1** recruitment to DSB sites[^1][^2][^3]. BRCA1 counteracts 53BP1–RIF1 chromatin occupancy, permitting MRN–CtIP and EXO1/DNA2–BLM to execute extensive end resection and channel breaks toward RAD51-mediated HDR[^1][^2][^3].
+
+## Why HDR Is Inefficient in Quiescent and Post-Mitotic Cells
+
+This cell-cycle architecture explains one of the central bottlenecks of clinical genome editing: **canonical HDR is severely suppressed in quiescent (G0) and terminally differentiated post-mitotic cells**—including adult neurons, cardiomyocytes, skeletal myofibers, and quiescent hematopoietic stem cells[^1][^2]. In these cells, not only is CDK-driven resection blocked by 53BP1, but core HR factors such as RAD51 and BRCA2 are transcriptionally downregulated, leaving c-NHEJ (and, to a lesser extent, MMEJ) as virtually the sole operational repair routes[^1][^2][^4]. Although pharmacological or genetic inhibition of c-NHEJ factors such as DNA Ligase IV or DNA-PKcs can elevate HDR ratios in dividing cell lines[^4], systemic NHEJ inhibition carries genotoxic risks and cannot fully overcome the absence of active HR machinery in post-mitotic tissues.
+
+## Unintended DSB Consequences: Large Deletions and p53 Activation
+
+Finally, Cas9-induced DSBs are not benign cellular events. Using long-read sequencing and PCR assays across mouse embryonic stem cells, hematopoietic progenitors, and human differentiated cells, Kosicki and colleagues demonstrated that DSB repair at on-target Cas9 sites frequently produces **large kilobase-scale deletions, inversions, and complex chromosomal rearrangements** that escape detection by standard short-amplicon sequencing[^7]. Furthermore, Haapaniemi and colleagues and Ihry and colleagues independently showed that even a single Cas9-induced DSB triggers a robust **p53-mediated DNA damage response**, causing cell-cycle arrest or apoptosis in normal primary cells and human pluripotent stem cells[^8][^9]. Crucially, this creates a troubling selection pressure: cells harboring spontaneous loss-of-function mutations in *TP53* survive editing preferentially and can become enriched in edited cell pools, underscoring the need for careful genomic and functional safety monitoring—and motivating DSB-free editing technologies[^7][^8][^9].
+
+In addition to p53 activation and large deletions, recent work underscores that pre-existing adaptive immunity to bacterial Cas9 proteins—detected as anti-Cas9 antibodies and antigen-specific T cells against *S. pyogenes* and *S. aureus* orthologs in a substantial proportion of healthy human donors—represents an orthogonal biological barrier during prolonged in vivo expression[^10]. Together, host DNA repair pathway bias, genomic structural integrity, and immune recognition define the biological envelope within which every nuclease-based therapy must operate[^1][^7][^8][^9].
+
+[^1]: Scully et al. (2019). DNA double-strand break repair-pathway choice in somatic mammalian cells. *Nat Rev Mol Cell Biol* 20:698-714. DOI: [10.1038/s41580-019-0152-0](https://doi.org/10.1038/s41580-019-0152-0)
+[^2]: Chapman et al. (2012). Playing the End Game: DNA Double-Strand Break Repair Pathway Choice. *Molecular Cell* 47:497-510. DOI: [10.1016/j.molcel.2012.07.029](https://doi.org/10.1016/j.molcel.2012.07.029)
+[^3]: Panier et al. (2013). Double-strand break repair: 53BP1 comes into focus. *Nat Rev Mol Cell Biol* 15:7-18. DOI: [10.1038/nrm3719](https://doi.org/10.1038/nrm3719)
+[^4]: Chu et al. (2015). Increasing the efficiency of homology-directed repair for CRISPR-Cas9-induced precise gene editing in mammalian cells. *Nat Biotechnol* 33:543-548. DOI: [10.1038/nbt.3198](https://doi.org/10.1038/nbt.3198)
+[^5]: Shen et al. (2018). Predictable and precise template-free CRISPR editing of pathogenic variants. *Nature* 563:646-651. DOI: [10.1038/s41586-018-0686-x](https://doi.org/10.1038/s41586-018-0686-x)
+[^6]: Allen et al. (2018). Predicting the mutations generated by repair of Cas9-induced double-strand breaks. *Nat Biotechnol* 37:64-72. DOI: [10.1038/nbt.4317](https://doi.org/10.1038/nbt.4317)
+[^7]: Kosicki et al. (2018). Repair of double-strand breaks induced by CRISPR–Cas9 leads to large deletions and complex rearrangements. *Nat Biotechnol* 36:765-771. DOI: [10.1038/nbt.4192](https://doi.org/10.1038/nbt.4192)
+[^8]: Haapaniemi et al. (2018). CRISPR–Cas9 genome editing induces a p53-mediated DNA damage response. *Nat Med* 24:927-930. DOI: [10.1038/s41591-018-0049-z](https://doi.org/10.1038/s41591-018-0049-z)
+[^9]: Ihry et al. (2018). p53 inhibits CRISPR–Cas9 engineering in human pluripotent stem cells. *Nat Med* 24:939-946. DOI: [10.1038/s41591-018-0050-6](https://doi.org/10.1038/s41591-018-0050-6)
+
+[^10]: Charlesworth et al. (2019). Identification of preexisting adaptive immunity to Cas9 proteins in humans. *Nat Med* 25:249-254. DOI: [10.1038/s41591-018-0326-x](https://doi.org/10.1038/s41591-018-0326-x)

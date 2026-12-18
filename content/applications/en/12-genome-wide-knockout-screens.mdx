@@ -1,0 +1,34 @@
+---
+title: "Genome-Wide CRISPR-Cas9 Knockout Screens"
+summary: "Pooled lentiviral sgRNA libraries targeting roughly 18,000 human genes simultaneously to systematically map gene essentiality, drug resistance, and synthetic lethality."
+order: 12
+---
+
+| Parameter | Details |
+|---|---|
+| **Category** | Research (Functional Genomics) |
+| **Target** | Roughly 18,000 human protein-coding genes in parallel (3–10 sgRNAs per gene)[^1][^2] |
+| **Editing type** | Pooled SpCas9 nuclease-mediated NHEJ knockout (DSB)[^1][^2] |
+| **Delivery** | Low-multiplicity-of-infection (MOI) lentiviral transduction of pooled sgRNA libraries into human cell lines[^1][^2] |
+| **Status** | Established foundational research platform worldwide[^1][^2][^3] |
+| **Primary sources** | DOI: 10.1126/science.1247005; DOI: 10.1126/science.1246981; DOI: 10.1038/nbt.3437 |
+
+## Scientific Context
+
+Before CRISPR, genome-scale loss-of-function genetic screens in human cells relied largely on RNA interference (shRNA/siRNA), which suffered from incomplete transcript knockdown and pervasive seed-based off-target effects[^1][^2]. The ease of synthesizing oligonucleotide pools encoding tens of thousands of 20-nt spacers enabled complete DNA-level gene knockouts across the entire human genome in a single pooled experiment[^1][^2].
+
+## Mechanism and Design
+
+In landmark back-to-back 2014 *Science* studies, Shalem and colleagues (GeCKO library: 64,751 sgRNAs targeting 18,080 genes) and Wang and colleagues (73,151 sgRNAs targeting 7,114 genes) delivered pooled lentiviral sgRNA libraries at low multiplicity of infection so that each cell received at most one guide[^1][^2]. Cells are then subjected to a selective pressure—such as proliferation over weeks (negative selection for essential genes) or treatment with a targeted cancer drug (positive selection for resistance genes)—and deep sequencing of integrated sgRNA barcodes quantifies guide depletion or enrichment[^1][^2].
+
+## Results
+
+Both screens achieved far greater consistency and sensitivity than shRNA screens: Shalem and colleagues identified both known and novel genes mediating resistance to the BRAF inhibitor vemurafenib in melanoma cells (*NF1*, *MED12*, *NF2*, *CUL3*, *TADA2B*, *TADA1*)[^1], while Wang and colleagues systematically mapped genes required for DNA mismatch repair and nucleotide-analog toxicity[^2]. Subsequent library optimization using Rule Set 2 and CFD filtering (Doench et al., 2016) reduced library size while increasing hit-calling accuracy[^3].
+
+## Limitations and Considerations
+
+Pooled knockout screens typically measure coarse bulk phenotypes (cell survival or proliferation) and cannot easily resolve subtle transcriptional states or non-cell-autonomous interactions. Furthermore, Cas9 cleavage in genomic regions with high copy-number amplification (common in cancer cell lines) triggers copy-number-dependent DNA damage toxicity that can masquerade as gene essentiality unless corrected computationally[^3].
+
+[^1]: Shalem et al. (2014). Genome-Scale CRISPR-Cas9 Knockout Screening in Human Cells. *Science* 343:84-87. DOI: [10.1126/science.1247005](https://doi.org/10.1126/science.1247005)
+[^2]: Wang et al. (2014). Genetic Screens in Human Cells Using the CRISPR-Cas9 System. *Science* 343:80-84. DOI: [10.1126/science.1246981](https://doi.org/10.1126/science.1246981)
+[^3]: Doench et al. (2016). Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9. *Nat Biotechnol* 34:184-191. DOI: [10.1038/nbt.3437](https://doi.org/10.1038/nbt.3437)

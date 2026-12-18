@@ -1,0 +1,36 @@
+---
+title: "CTX110 and Allogeneic CRISPR-Edited CAR-T Therapies"
+summary: "Off-the-shelf healthy-donor CD19 CAR-T cells engineered via multiplex CRISPR-Cas9 editing of TRAC and B2M to prevent graft-versus-host disease and immune rejection."
+order: 3
+---
+
+*Educational overview only; not medical advice.*
+
+| Parameter | Details |
+|---|---|
+| **Category** | Clinical (Immuno-Oncology) |
+| **Target** | *TRAC* locus (TCRα constant region, with anti-CD19 CAR insertion) and *B2M* (β2-microglobulin)[^1] |
+| **Editing type** | Multiplex CRISPR-Cas9 editing (targeted knockout + site-specific CAR knock-in)[^1] |
+| **Delivery** | Ex vivo editing of healthy-donor allogeneic T cells[^1] |
+| **Status** | Phase 1/2 trial (CARBON, NCT04035434) terminated[^1] |
+| **Primary sources** | NCT04035434; DOI: 10.1038/nbt.4192 |
+
+## Scientific and Clinical Context
+
+Autologous chimeric antigen receptor T-cell (CAR-T) therapies have transformed treatment of relapsed/refractory B-cell malignancies, yet manufacturing bespoke cells for each individual patient takes weeks, carries high costs, and can fail when patient T cells are exhausted by prior chemotherapy. **Allogeneic ("off-the-shelf") CAR-T therapies** such as CTX110 use CRISPR-Cas9 to engineer T cells sourced from healthy donors so they can be cryopreserved and administered on demand[^1].
+
+## Mechanism and Design
+
+Allogeneic T cells pose two reciprocal immunological barriers: donor T-cell receptors (TCRs) can attack recipient tissues (graft-versus-host disease, GvHD), while the recipient's immune system can recognize foreign MHC class I molecules and rapidly reject the infused cells. CTX110 addresses both hurdles via multiplex CRISPR-Cas9 editing *ex vivo*: disrupting the *TRAC* locus eliminates endogenous TCR expression (while inserting the anti-CD19 CAR cassette under physiological *TRAC* transcriptional regulation), and knocking out *B2M* removes surface MHC class I expression to delay host T-cell rejection[^1].
+
+## Clinical Status and Results
+
+CTX110 was evaluated in the Phase 1/2 CARBON clinical trial (NCT04035434) in adults with relapsed or refractory CD19+ B-cell malignancies, including large B-cell lymphoma[^1]. The CARBON trial record on ClinicalTrials.gov is currently listed with overall status **TERMINATED**[^1]. In the peer-reviewed phase 1/2 report, McGuirk and colleagues treated 63 heavily pretreated adults. Among the 57 patients whose first infusion was at dose level 3 or higher, the objective response rate was 65% and the complete response rate was 39%. Of the 22 patients who achieved a complete response, 5 (23%) had an ongoing complete response at data cutoff, after 15 to 50 months of follow-up (median 34 months). Cytokine release syndrome occurred in 54% of treated patients and immune effector cell–associated neurotoxicity syndrome in 13%[^3].
+
+## Limitations and Safety Considerations
+
+Allogeneic CRISPR-edited CAR-T platforms face two recurring technical challenges. First, eliminating MHC class I via *B2M* knockout protects donor cells from host CD8+ T cells but can trigger "missing-self" recognition and clearance by host natural killer (NK) cells, shortening *in vivo* persistence compared with autologous CAR-T products. Second, simultaneous generation of multiple Cas9 double-strand breaks in the same T-cell genome carries inherent risks of large deletions and inter-chromosomal translocations between co-targeted loci[^2]—a risk that has motivated newer multiplex T-cell programs to adopt DSB-free base editing instead.
+
+[^1]: ClinicalTrials.gov: [NCT04035434](https://clinicaltrials.gov/study/NCT04035434) — A Safety and Efficacy Study Evaluating CTX110 in Subjects With Relapsed or Refractory B-Cell Malignancies (CARBON) (Sponsor: CRISPR Therapeutics AG; Status: TERMINATED).
+[^2]: Kosicki et al. (2018). Repair of double-strand breaks induced by CRISPR–Cas9 leads to large deletions and complex rearrangements. *Nat Biotechnol* 36:765-771. DOI: [10.1038/nbt.4192](https://doi.org/10.1038/nbt.4192)
+[^3]: McGuirk et al. (2026). Safety and efficacy of allogeneic CD19-directed CAR-T therapy CTX110 in relapsed/refractory B-cell non-Hodgkin lymphoma. *Blood Adv* 10:5778-5788. DOI: [10.1182/bloodadvances.2026020123](https://doi.org/10.1182/bloodadvances.2026020123)

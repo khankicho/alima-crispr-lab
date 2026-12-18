@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "1.0.0",
+  "synthetic": true,
+  "disclaimer": {
+    "en": "Synthetic illustrative sequence panel for educational off-target scanning. These sequences, PAMs, and locus labels are NOT real human genomic coordinates or real gene annotations, and must not be used for experimental design.",
+    "ru": "Синтетический иллюстративный набор последовательностей для учебного сканирования off-target. Эти последовательности, PAM и названия локусов НЕ являются реальными координатами генома человека или аннотациями генов и не предназначены для планирования экспериментов."
+  },
+  "sourceNote": "Constructed synthetically within this repository to illustrate CFD-like positional mismatch scoring (Doench et al. 2016, DOI: 10.1038/nbt.3437) across 0–4 mismatches, seed vs PAM-distal positions, and canonical vs non-canonical PAMs.",
+  "presets": [
+    {
+      "id": "balanced-spcas9",
+      "label": {
+        "en": "Synthetic Preset 1 — Balanced 55% GC (SpCas9)",
+        "ru": "Синтетический пресет 1 — Сбалансированный GC 55% (SpCas9)"
+      },
+      "spacer": "GCACTGAGCTGGAGGTGAAG",
+      "pam": "AGG",
+      "leftFlank": "AACGTCATGGACCTGATCCA",
+      "rightFlank": "AGGCTGGTGCTGAACGTTAG",
+      "nuclease": "SpCas9"
+    },
+    {
+      "id": "poly-t-low-gc",
+      "label": {
+        "en": "Synthetic Preset 2 — Poly-T (TTTT) & Low GC 25%",
+        "ru": "Синтетический пресет 2 — Поли-T (TTTT) и низкий GC 25%"
+      },
+      "spacer": "ATAGTTTTAATCAGATATTC",
+      "pam": "TGG",
+      "leftFlank": "TTAACCGATAGCATTTAGCA",
+      "rightFlank": "TGGATATTCAACTGGTTAAG",
+      "nuclease": "SpCas9"
+    },
+    {
+      "id": "high-gc-hairpin",
+      "label": {
+        "en": "Synthetic Preset 3 — High GC 80% & Hairpin",
+        "ru": "Синтетический пресет 3 — Высокий GC 80% и шпилька"
+      },
+      "spacer": "GGCGCCAGCTAGCTGGCGCC",
+      "pam": "CGG",
+      "leftFlank": "CCGGATCCGGAATTCCGGAT",
+      "rightFlank": "CGGCGCCAGCTGGAATCCGG",
+      "nuclease": "SpCas9"
+    },
+    {
+      "id": "cas12a-demo",
+      "label": {
+        "en": "Synthetic Preset 4 — 5'-TTTA PAM (Cas12a)",
+        "ru": "Синтетический пресет 4 — 5'-TTTA PAM (Cas12a)"
+      },
+      "spacer": "GTCAGTACGATCTGGACATG",
+      "pam": "TTTA",
+      "leftFlank": "CAGTCGATCTGATTTAGCTA",
+      "rightFlank": "GACATGCTAGCTAGTCGATC",
+      "nuclease": "Cas12a"
+    }
+  ],
+  "sites": [
+    {
+      "id": "SYN-01",
+      "sequence": "GCACTGAGCTGGAGGTGAAG",
+      "pam": "AGG",
+      "locusLabel": "SYN-TARGET-01 (synthetic on-target reference)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-02",
+      "sequence": "ACACTGAGCTGGAGGTGAAG",
+      "pam": "TGG",
+      "locusLabel": "SYN-LOCUS-02 (synthetic coding-like)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-03",
+      "sequence": "GCACTGAGCTGGAGGTGATG",
+      "pam": "AGG",
+      "locusLabel": "SYN-LOCUS-03 (synthetic intronic-like)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-04",
+      "sequence": "ATACTGAGCTGGAGGTGAAG",
+      "pam": "CGG",
+      "locusLabel": "SYN-LOCUS-04 (synthetic intergenic-like)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-05",
+      "sequence": "GCACTGAGCTGGAGGTCCAG",
+      "pam": "GGG",
+      "locusLabel": "SYN-LOCUS-05 (synthetic coding-like)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-06",
+      "sequence": "GCACTGTGCTGGAGGTGAAG",
+      "pam": "AAG",
+      "locusLabel": "SYN-LOCUS-06 (synthetic intronic-like, non-canonical NAG)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-07",
+      "sequence": "GTACTGAGATGGAGGTGAAG",
+      "pam": "TGG",
+      "locusLabel": "SYN-LOCUS-07 (synthetic intergenic-like)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-08",
+      "sequence": "TAACTGAGCTGGAGGTGAAG",
+      "pam": "TGA",
+      "locusLabel": "SYN-LOCUS-08 (synthetic intergenic-like, non-canonical NGA)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-09",
+      "sequence": "TCATTGAGCTGGAGGAGAAG",
+      "pam": "AGG",
+      "locusLabel": "SYN-LOCUS-09 (synthetic coding-like)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-10",
+      "sequence": "GGACTGAGCTGAAGGTGAAA",
+      "pam": "CGG",
+      "locusLabel": "SYN-LOCUS-10 (synthetic intronic-like)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-11",
+      "sequence": "CGAGTGAGCTGGAGGTCTAG",
+      "pam": "TGG",
+      "locusLabel": "SYN-LOCUS-11 (synthetic intergenic-like)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-12",
+      "sequence": "ACACAGAGCTGGAGGTGATG",
+      "pam": "AGGAAT",
+      "locusLabel": "SYN-LOCUS-12 (synthetic coding-like, SaCas9 PAM)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-13",
+      "sequence": "TTTTTGAGCTGGAGGTGAAG",
+      "pam": "AGG",
+      "locusLabel": "SYN-LOCUS-13 (synthetic intronic-like)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-14",
+      "sequence": "ATAGTTTTAATCAGATATTC",
+      "pam": "TGG",
+      "locusLabel": "SYN-TARGET-14 (synthetic on-target reference)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-15",
+      "sequence": "GTAGTTTTAATCAGATATTC",
+      "pam": "AGG",
+      "locusLabel": "SYN-LOCUS-15 (synthetic intronic-like)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-16",
+      "sequence": "ATAGTTTTAATCAGATCTTC",
+      "pam": "CGG",
+      "locusLabel": "SYN-LOCUS-16 (synthetic intergenic-like)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-17",
+      "sequence": "ACAGTTTTAATCGGATATTC",
+      "pam": "TGG",
+      "locusLabel": "SYN-LOCUS-17 (synthetic coding-like)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-18",
+      "sequence": "GGCGCCAGCTAGCTGGCGCC",
+      "pam": "CGG",
+      "locusLabel": "SYN-TARGET-18 (synthetic on-target reference)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-19",
+      "sequence": "AGCGCCAGCTAGCTGGCGCC",
+      "pam": "GGG",
+      "locusLabel": "SYN-LOCUS-19 (synthetic coding-like)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-20",
+      "sequence": "GGCTCCAGCTAGCTGGCGTC",
+      "pam": "AGG",
+      "locusLabel": "SYN-LOCUS-20 (synthetic intronic-like)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-21",
+      "sequence": "GTCAGTACGATCTGGACATG",
+      "pam": "TTTA",
+      "locusLabel": "SYN-TARGET-21 (synthetic Cas12a reference)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-22",
+      "sequence": "GTCAGTACGATCTGGACATA",
+      "pam": "TTTC",
+      "locusLabel": "SYN-LOCUS-22 (synthetic intronic-like, Cas12a PAM)",
+      "regionKind": "synthetic-intronic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-23",
+      "sequence": "GTCACTACGATCTGGACATG",
+      "pam": "TTTG",
+      "locusLabel": "SYN-LOCUS-23 (synthetic coding-like, Cas12a PAM)",
+      "regionKind": "synthetic-coding-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-24",
+      "sequence": "CCATTCGATACGTTAACCGA",
+      "pam": "TGG",
+      "locusLabel": "SYN-BG-24 (synthetic unrelated background)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    },
+    {
+      "id": "SYN-25",
+      "sequence": "TTACGAACCGGTTAGCATCG",
+      "pam": "AGG",
+      "locusLabel": "SYN-BG-25 (synthetic unrelated background)",
+      "regionKind": "synthetic-intergenic-like",
+      "synthetic": true
+    }
+  ]
+}
