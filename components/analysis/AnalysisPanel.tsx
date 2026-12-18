@@ -224,14 +224,6 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
 
   return (
     <div className="space-y-8">
-      {/* Permanent, non-dismissible honesty banner (TZ.md section 6) */}
-      <aside
-        role="note"
-        aria-label="Illustrative model disclaimer"
-        className="rounded border-2 border-amber-700 bg-amber-50 p-4 text-sm font-medium text-amber-950 dark:border-amber-500 dark:bg-amber-950/50 dark:text-amber-100"
-      >
-        {copy.banner}
-      </aside>
 
       {fromSimulation && (
         <p

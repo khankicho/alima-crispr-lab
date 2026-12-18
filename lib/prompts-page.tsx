@@ -33,6 +33,11 @@ const CLAUDE = {
     ["Резервная копия", "Сделай полную копию файлов проекта и продолжай работу."],
     ["Иллюстрации и схемы", "Картинки повторяются: нужны свои иллюстрации. Схемы выглядят сыро, добавь графики."],
     ["Авторство и промпты", "Добавь подпись developed by @qoyasal Alima Assylkhan и раздел с использованными промптами."],
+    ["Единый стиль", "Главный экран и вкладки оформлены по-разному. Сделай везде один тёмный стиль, как на главной."],
+    ["Публикация", "Выложи сайт на GitHub и Vercel под адресом вроде alima-crispr-lab.vercel.app."],
+    ["3D-галерея", "Живая 3D-модель только одна. Сделай живыми все 6 слайдов галереи."],
+    ["Соответствие теме", "Слайд с томатами не относится к теме 3. Замени его на сцену проверки клеток: on-target и off-target."],
+    ["Финальная чистка", "Почини ссылки с ошибкой 404, убери жёлтые плашки (это учебный проект), добавь промпты и ссылку на Google Drive."],
   ],
   en: [
     ["Audit and animation", "Look at the CRISPR-AI-Lab folder: Grok and ChatGPT already worked on it, but I don't like the result. I need strong, beautiful animations; see what else you can improve."],
@@ -42,6 +47,11 @@ const CLAUDE = {
     ["Backup", "Make a full copy of the project files and keep working."],
     ["Images and diagrams", "Images repeat, so make original illustrations. The diagrams look raw; add better graphics."],
     ["Credit and prompts", "Add the credit 'developed by @qoyasal Alima Assylkhan' and a section with the prompts that were used."],
+    ["One style", "The home screen and the other tabs look different. Use one dark style everywhere, like the home page."],
+    ["Publishing", "Publish the site to GitHub and Vercel under an address like alima-crispr-lab.vercel.app."],
+    ["3D gallery", "Only one 3D model is live. Make all 6 gallery slides live."],
+    ["Topic fit", "The tomato slide is off topic 3. Replace it with a cell-check scene: on-target vs off-target."],
+    ["Final cleanup", "Fix links that return 404, remove the yellow banners (it is a student project), add the prompts and the Google Drive link."],
   ],
 } as const;
 
@@ -70,8 +80,6 @@ const TEXT = {
       "Уточнение 2: адресные запросы к проверке литературы по каждому неподтверждённому утверждению (раздел 2).",
       "Уточнение 3: запросы к Claude по визуальной части, анимациям и сверке с заданием экзамена (раздел 3).",
     ],
-    todo: "Заполняет автор",
-    todoText: "отдельные промпты из чатов с Grok и ChatGPT, которые не сохранились в файлах проекта.",
     open: "Показать",
     back: "О проекте",
   },
@@ -99,8 +107,6 @@ const TEXT = {
       "Refinement 2: targeted requests to the literature check for each unconfirmed claim (section 2).",
       "Refinement 3: requests to Claude on visuals, animation and checking against the exam brief (section 3).",
     ],
-    todo: "To be completed by the author",
-    todoText: "individual prompts from the Grok and ChatGPT chats that were not saved in the project files.",
     open: "Show",
     back: "About",
   },
@@ -166,12 +172,6 @@ export function PromptsPage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-        <div className="about-todo">
-          <b>{t.todo}</b>
-          <ul>
-            <li>{t.todoText}</li>
-          </ul>
-        </div>
       </section>
       <p className="about-disclaimer">
         <Link href={prefix + "/about/"}>← {t.back}</Link>

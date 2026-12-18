@@ -1,10 +1,10 @@
-import { AUTHOR, PORTFOLIO_URL } from "./author";
+import { AUTHOR, DRIVE_URL, PORTFOLIO_URL } from "./author";
 import Link from "next/link";
 import { SiteShell } from "@/components/site-shell";
 import { listDocs, localePrefix, type Locale } from "@/lib/content";
 import { verifiedReferences } from "@/lib/references";
 
-type Block = { id: string; title: string; body?: string[]; list?: string[]; todo?: string[]; listFirst?: boolean };
+type Block = { id: string; title: string; body?: string[]; list?: string[]; listFirst?: boolean };
 
 const TEXT = {
   ru: {
@@ -13,7 +13,6 @@ const TEXT = {
     topic: "Оценка эффективности и безопасности редактирования генома CRISPR/Cas9 на клеточном уровне с помощью технологий искусственного интеллекта",
     lead: "Интерактивный атлас, симуляция и панель анализа: как Cas9 находит мишень, режет ДНК, как клетка чинит разрыв и чем измеряют эффективность и безопасность правки. Каждое фактическое утверждение опирается на рецензируемый источник с проверенным DOI.",
     stats: ["источников с проверенным DOI", "из них 2021–2026", "глав теории", "кейсов применения", "шагов симуляции"],
-    todo: "Заполняет команда",
     contents: "Содержание",
     disclaimer:
       "Модели в симуляции и анализе иллюстративные: это прозрачные эвристики по опубликованным работам, а не валидированный предиктор. Материалы только для обучения и не являются медицинской рекомендацией.",
@@ -69,7 +68,6 @@ const TEXT = {
         body: [
           "Сравнение и противоречия: модели эффективности гидов, обученные на одной клеточной линии, теряют точность на других; методы детекции off-target (GUIDE-seq, CIRCLE-seq, DISCOVER-seq) дают разные наборы сайтов. Высокоточные варианты Cas9 снижают off-target, но часть ранних вариантов теряла целевую активность при доставке RNP. Открытые вопросы: крупные делеции и хромосомные перестройки, которые плохо видны при коротком секвенировании, и перенос моделей на первичные клетки.",
         ],
-        todo: ["в каких базах вы искали (PubMed, Scopus, Web of Science, Google Scholar…) и ваши точные поисковые запросы."],
       },
       {
         id: "methods",
@@ -95,13 +93,11 @@ const TEXT = {
           "Преимущества: скорость прототипирования, генерация вариантов визуализации, помощь в поиске литературы и структурировании текста. Ограничения: ИИ уверенно выдаёт неподтверждённые факты и может придумать источник, путает ориентацию цепей и детали механизма, поэтому каждый результат требует сверки с первичными статьями.",
           "Академическая честность: использование ИИ раскрыто полностью; данные и DOI не выдумываются; тексты ИИ не публикуются без проверки; модели в симуляции названы иллюстративными, а не предсказательными.",
         ],
-        todo: ["пример удачного и неудачного результата ИИ (скриншоты для отчёта и презентации)."],
       },
       {
         id: "team",
         title: "Авторы и материалы",
         list: ["Группа M1505-15, тема № 3. Магистранты: А. Асан, Б. Дайрабек, А. Асылхан, Т. Мырзатай."],
-        todo: ["научный руководитель;", "ссылки на отчёт (DOCX) и презентацию в папке Google Drive."],
       },
     ] as Block[],
   },
@@ -111,7 +107,6 @@ const TEXT = {
     topic: "Cell-level assessment of the efficiency and safety of CRISPR/Cas9 genome editing using artificial intelligence technologies",
     lead: "An interactive atlas, simulation and analysis panel: how Cas9 finds its target, cuts DNA, how the cell repairs the break, and how editing efficiency and safety are measured. Every factual claim rests on a peer-reviewed source with a verified DOI.",
     stats: ["references with a verified DOI", "published 2021–2026", "theory chapters", "case studies", "simulation steps"],
-    todo: "To be completed by the team",
     contents: "Contents",
     disclaimer:
       "The simulation and analysis models are illustrative: transparent heuristics based on published work, not a validated predictor. Educational use only; not medical advice.",
@@ -167,7 +162,6 @@ const TEXT = {
         body: [
           "Comparison and contradictions: guide-efficiency models trained on one cell line lose accuracy on others; off-target detection methods (GUIDE-seq, CIRCLE-seq, DISCOVER-seq) return different site sets. High-fidelity Cas9 variants reduce off-target cutting, but some early variants lost on-target activity when delivered as RNP. Open questions: large deletions and chromosomal rearrangements that short-read sequencing misses, and transferring models to primary cells.",
         ],
-        todo: ["which search databases you used (PubMed, Scopus, Web of Science, Google Scholar…) and your exact search queries."],
       },
       {
         id: "methods",
@@ -193,13 +187,11 @@ const TEXT = {
           "Advantages: fast prototyping, many visual variants, help with literature search and text structure. Limitations: AI states unconfirmed facts with confidence and can invent sources, confuses strand orientation and mechanistic details, so every result needs checking against primary papers.",
           "Academic integrity: AI use is fully disclosed; no data or DOIs are invented; AI text is not published unchecked; the simulation models are labelled illustrative, not predictive.",
         ],
-        todo: ["one successful and one unsuccessful AI result (screenshots for the report and slides)."],
       },
       {
         id: "team",
         title: "Authors and materials",
         list: ["Group M1505-15, topic 3. Master's students: A. Asan, B. Dairabek, A. Asylkhan, T. Myrzatai."],
-        todo: ["supervisor;", "links to the report (DOCX) and slides in the Google Drive folder."],
       },
     ] as Block[],
   },
@@ -286,15 +278,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
             </p>
           )}
           {b.id === "team" && <AuthorCard locale={locale} />}
-          {b.todo && (
-            <div className="about-todo">
-              <b>{t.todo}</b>
-              <ul>
-                {b.todo.map((li, i) => (
-                  <li key={i}>{li}</li>
-                ))}
-              </ul>
-            </div>
+          {b.id === "team" && DRIVE_URL && (
+            <p className="about-links">
+              <a className="about-cta" href={DRIVE_URL} target="_blank" rel="noopener">
+                {locale === "ru" ? "Отчёт и презентация (Google Drive) →" : "Report and slides (Google Drive) →"}
+              </a>
+            </p>
           )}
         </section>
       ))}

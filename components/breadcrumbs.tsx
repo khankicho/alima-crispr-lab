@@ -74,7 +74,7 @@ export function Breadcrumbs({ locale, path }: { locale: Locale; path: string }) 
           return (
             <li key={c.href} className="flex gap-x-2">
               {last ? (
-                <span aria-current="page" className="text-zinc-900">
+                <span aria-current="page" className="text-zinc-900 dark:text-zinc-300">
                   {c.label}
                 </span>
               ) : (

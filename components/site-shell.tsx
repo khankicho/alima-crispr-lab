@@ -57,8 +57,8 @@ export function SiteShell({
           </p>
           <p>
             {ru
-              ? "Материалы предназначены для обучения. Иллюстрации условны. Результаты симуляции нельзя использовать как медицинскую рекомендацию или научный прогноз."
-              : "For education only. Images are illustrative. Simulation results are neither medical advice nor validated scientific predictions."}
+              ? "Учебный проект. Иллюстрации условны. Результаты симуляции нельзя использовать как медицинскую рекомендацию или научный прогноз."
+              : "Student project. Images are illustrative. Simulation results are neither medical advice nor validated scientific predictions."}
           </p>
         </div>
       </footer>
