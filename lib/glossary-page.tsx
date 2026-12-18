@@ -23,6 +23,15 @@ const text = {
     see: "См. также",
     jump: "Термины",
   },
+  kk: {
+    title: "Глоссарий",
+    intro:
+      "Теориядан, кейстерден және симуляциядан алынған терминдер. Әр анықтама термин түсіндірілетін беттегі сілтемесі бар сөйлемді келтіреді және сол сөйлемнің тексерілген дереккөздеріне сілтейді.",
+    quoted: "Дәйексөз көзі",
+    sources: "Дереккөздер",
+    see: "Сондай-ақ қараңыз",
+    jump: "Терминдер",
+  },
 } as const;
 
 export function GlossaryPage({ locale }: { locale: Locale }) {
@@ -67,7 +76,9 @@ export function GlossaryPage({ locale }: { locale: Locale }) {
                         : "Теория"
                       : locale === "en"
                         ? "Applications"
-                        : "Применение"}
+                        : locale === "kk"
+                          ? "Қолданылуы"
+                          : "Применение"}
                     , {slug}
                   </Link>
                 </p>

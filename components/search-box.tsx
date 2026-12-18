@@ -22,6 +22,14 @@ const text = {
     none: (q: string) => `По запросу «${q}» ничего не найдено. Полный список страниц ниже.`,
     kinds: { theory: "Теория", applications: "Применение", glossary: "Глоссарий", page: "Страница" },
   },
+  kk: {
+    label: "Сайт бойынша іздеу",
+    placeholder: "Теория, кейстер, глоссарий бойынша іздеу…",
+    button: "Іздеу",
+    results: (n: number, q: string) => `«${q}» сұрауы бойынша табылғаны: ${n}`,
+    none: (q: string) => `«${q}» сұрауы бойынша ештеңе табылмады. Барлық беттер тізімі төменде.`,
+    kinds: { theory: "Теория", applications: "Қолданылуы", glossary: "Глоссарий", page: "Бет" },
+  },
 } as const;
 
 function norm(s: string) {

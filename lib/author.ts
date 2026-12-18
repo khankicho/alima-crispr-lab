@@ -2,8 +2,8 @@
 export const AUTHOR = {
   handle: "@qoyasaI",
   telegram: "https://t.me/qoyasaI",
-  name: { ru: "Алима Асылхан", en: "Alima Assylkhan" },
-  role: { ru: "магистрант по биологии", en: "Master's student in Biology" },
+  name: { ru: "Алима Асылхан", en: "Alima Assylkhan", kk: "Алима Асылхан" },
+  role: { ru: "магистрант по биологии", en: "Master's student in Biology", kk: "биология магистранты" },
   email: "kanalbaialima@gmail.com",
 } as const;
 

@@ -27,6 +27,15 @@ const text = {
       "Где уже применяли редактирование генома: клиника, сельское хозяйство и исследования, а также этика наследуемого редактирования.",
     empty: "В этом разделе пока нет опубликованных страниц.",
   },
+  kk: {
+    theory: "Теория",
+    applications: "Қолданылуы",
+    theoryIntro:
+      "CRISPR жүйелері қалай жұмыс істейтіні, жасушалар үзілістерді қалай қалпына келтіретіні және редакциялау қалай бағаланатыны туралы алты бөлім.",
+    applicationsIntro:
+      "Геномды редакциялау қайда қолданылды: клиника, ауыл шаруашылығы және зерттеулер, сондай-ақ тұқым қуалайтын редакциялау этикасы.",
+    empty: "Бұл бөлімде әзірге жарияланған беттер жоқ.",
+  },
 } as const;
 
 export function SectionIndex({ section, locale }: { section: Section; locale: Locale }) {
@@ -83,7 +92,7 @@ export async function DocPage({ section, locale, slug }: { section: Section; loc
   const title = typeof data.title === "string" ? data.title : docTitle(section, locale, slug);
   const prev = docs[index - 1];
   const next = docs[index + 1];
-  const back = locale === "en" ? "All" : "Все разделы";
+  const back = locale === "en" ? "All" : locale === "kk" ? "Барлық бөлімдер" : "Все разделы";
   return (
     <SiteShell locale={locale} path={`/${section}/${slug}/`}>
       <article className="[&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-4 [&_p]:leading-7 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-1 [&_a]:underline [&_table]:mt-4 [&_table]:w-full [&_th]:border [&_th]:border-zinc-300 [&_th]:p-2 [&_td]:border [&_td]:border-zinc-300 [&_td]:p-2 [&_blockquote]:mt-4 [&_blockquote]:border-l-4 [&_blockquote]:border-zinc-300 [&_blockquote]:pl-4">

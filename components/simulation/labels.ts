@@ -1,6 +1,6 @@
 import type { CellCyclePhase, CellType, DeliveryMethod, NucleaseId, RepairPath, SimulationStep } from "./types";
 
-export type SimLocale = "en" | "ru";
+export type SimLocale = "en" | "ru" | "kk";
 
 /** Short step names from TZ section 5. These are UI labels, not the "what happens" texts. */
 export const STEP_TITLES: Record<SimLocale, Record<SimulationStep, string>> = {
@@ -23,6 +23,16 @@ export const STEP_TITLES: Record<SimLocale, Record<SimulationStep, string>> = {
     6: "Репарация",
     7: "Результат",
     8: "Анализ",
+  },
+  kk: {
+    1: "Жасуша және ядро",
+    2: "ДНҚ",
+    3: "gRNA",
+    4: "Cas9 байланысуы",
+    5: "Кесу",
+    6: "Репарация",
+    7: "Нәтиже",
+    8: "Талдау",
   },
 };
 
@@ -101,6 +111,43 @@ export const UI = {
     yes: "Да",
     no: "Нет",
   },
+  kk: {
+    steps: "Симуляция қадамдары",
+    stepOf: (n: number) => `${n}-қадам, барлығы 8`,
+    prev: "Артқа",
+    next: "Алға",
+    play: "Автоойнату",
+    pause: "Кідірту",
+    reset: "Қалпына келтіру",
+    speed: "Жылдамдық",
+    scene: "Сахна",
+    whatHappens: "Не болып жатыр",
+    keyMolecules: "Негізгі молекулалар",
+    sources: "Дереккөздер",
+    repairChoice: "Репарация жолын таңдаңыз",
+    repairHint: "Жалғастыру үшін репарация жолын таңдаңыз.",
+    toAnalysis: "Талдау панелін ашу",
+    params: "Эксперимент параметрлері",
+    spacer: "Нысана тізбегі (20 нт)",
+    locus: "Нысана мен PAM іздейтін локус",
+    nuclease: "Нуклеаза",
+    delivery: "Жеткізу",
+    donor: "Донорлық матрица бар",
+    phase: "Жасуша циклінің фазасы",
+    cellType: "Жасуша түрі",
+    pamFound: (n: number) => `Табылған PAM-сайттар: ${n}`,
+    pamNone: "Бұл нысана мен нуклеаза үшін PAM-сайт табылмады.",
+    spacerInvalid: "A, C, G және T әріптерінен дәл 20 нт енгізіңіз.",
+    site: "Сайт",
+    strand: "тізбек",
+    pam: "PAM",
+    keyboard: "Пернетақта: солға және оңға көрсеткілер қадамды ауыстырады, бос орын ойнатады немесе кідіртеді, Home қалпына келтіреді.",
+    controls: "Симуляцияны басқару",
+    dividing: "Бөлінетін",
+    postmitotic: "Постмитоздық",
+    yes: "Иә",
+    no: "Жоқ",
+  },
 } as const;
 
 export const NUCLEASE_LABELS: Record<NucleaseId, string> = {
@@ -119,6 +166,7 @@ export const REPAIR_OPTIONS: RepairPath[] = ["NHEJ", "MMEJ", "HDR"];
 export const DELIVERY_LABELS: Record<SimLocale, Record<DeliveryMethod, string>> = {
   en: { RNP: "RNP", plasmid: "Plasmid", "mRNA+LNP": "mRNA + LNP" },
   ru: { RNP: "RNP", plasmid: "Плазмида", "mRNA+LNP": "мРНК + LNP" },
+  kk: { RNP: "RNP", plasmid: "Плазмида", "mRNA+LNP": "мРНҚ + LNP" },
 };
 
 /**

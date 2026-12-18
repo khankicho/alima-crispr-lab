@@ -237,6 +237,10 @@ export function scanOffTargets(input: OffTargetScanInput): OffTargetScanResult {
         "CFD_site = P(PAM) * prod((W[pos] * M_type)^alpha), где позиции seed-региона (13-20 для Cas9, 1-8 для Cas12a) имеют веса 0.08-0.26, а alpha=" +
         alpha +
         ". Сводная специфичность = 1 / (1 + sum(CFD_site)). По мотивам Doench et al. 2016 (DOI: 10.1038/nbt.3437).",
+      kk:
+        "CFD_site = P(PAM) * prod((W[pos] * M_type)^alpha), мұнда seed-аймақ позицияларының (Cas9 үшін 13-20, Cas12a үшін 1-8) салмағы 0.08-0.26, ал alpha=" +
+        alpha +
+        ". Жиынтық ерекшелік = 1 / (1 + sum(CFD_site)). Doench et al. 2016 негізінде (DOI: 10.1038/nbt.3437).",
     },
     citations,
   };

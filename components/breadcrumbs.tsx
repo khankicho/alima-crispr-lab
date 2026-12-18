@@ -33,6 +33,21 @@ const names = {
     year: "Год",
     label: "Хлебные крошки",
   },
+  kk: {
+    home: "Басты бет",
+    simulation: "Симуляция",
+    theory: "Теория",
+    applications: "Қолданылуы",
+    analysis: "Талдау",
+    references: "Әдебиет",
+    glossary: "Глоссарий",
+    about: "Жоба туралы",
+    prompts: "Промпттар",
+    search: "Іздеу",
+    topic: "Тақырып",
+    year: "Жыл",
+    label: "Навигация жолы",
+  },
 } as const;
 
 type NameKey = keyof (typeof names)["en"];

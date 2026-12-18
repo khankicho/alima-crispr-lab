@@ -5,18 +5,19 @@ import { Icon } from "./icons";
 import { Helix3D } from "./helix3d";
 import { Live3D, type LiveKind } from "./live3d";
 import type { Locale } from "@/lib/content";
+import { pick } from "@/lib/i18n";
 
-const slides: { id: "live" | LiveKind; ru: string; en: string }[] = [
-  { id: "live", ru: "Живая 3D-модель: Cas9 на ДНК", en: "Live 3D model: Cas9 on DNA" },
-  { id: "cell", ru: "Клетка: RNP входит в ядро", en: "Cell: RNP enters the nucleus" },
-  { id: "protein", ru: "Cas9 смыкается на ДНК и режет", en: "Cas9 clamps DNA and cuts" },
-  { id: "repair", ru: "Разрыв ДНК и его репарация", en: "DNA break and its repair" },
-  { id: "blood", ru: "Кровоток: наночастицы и эритроциты", en: "Bloodstream: nanoparticles and red cells" },
-  { id: "offtarget", ru: "Поиск мишени: on-target и off-target", en: "Target search: on-target vs off-target" },
+const slides: { id: "live" | LiveKind; ru: string; en: string; kk: string }[] = [
+  { id: "live", ru: "Живая 3D-модель: Cas9 на ДНК", en: "Live 3D model: Cas9 on DNA", kk: "Тірі 3D модель: ДНҚ-дағы Cas9" },
+  { id: "cell", ru: "Клетка: RNP входит в ядро", en: "Cell: RNP enters the nucleus", kk: "Жасуша: RNP ядроға енеді" },
+  { id: "protein", ru: "Cas9 смыкается на ДНК и режет", en: "Cas9 clamps DNA and cuts", kk: "Cas9 ДНҚ-ны қысып, кеседі" },
+  { id: "repair", ru: "Разрыв ДНК и его репарация", en: "DNA break and its repair", kk: "ДНҚ үзілісі және оның репарациясы" },
+  { id: "blood", ru: "Кровоток: наночастицы и эритроциты", en: "Bloodstream: nanoparticles and red cells", kk: "Қан ағыны: нанобөлшектер мен эритроциттер" },
+  { id: "offtarget", ru: "Поиск мишени: on-target и off-target", en: "Target search: on-target vs off-target", kk: "Нысананы іздеу: on-target және off-target" },
 ];
 export function Gallery({ locale }: { locale: Locale }) {
   const [index, setIndex] = useState(0);
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const slide = slides[index];
   const move = (n: number) => setIndex((i) => (i + n + slides.length) % slides.length);
   const actions = (
@@ -28,14 +29,14 @@ export function Gallery({ locale }: { locale: Locale }) {
       <button
         type="button"
         onClick={() => move(-1)}
-        aria-label={ru ? "Предыдущая иллюстрация" : "Previous illustration"}
+        aria-label={T("Previous illustration", "Предыдущая иллюстрация", "Алдыңғы иллюстрация")}
       >
         <Icon name="left" size={17} />
       </button>
       <button
         type="button"
         onClick={() => move(1)}
-        aria-label={ru ? "Следующая иллюстрация" : "Next illustration"}
+        aria-label={T("Next illustration", "Следующая иллюстрация", "Келесі иллюстрация")}
       >
         <Icon name="right" size={17} />
       </button>
@@ -45,7 +46,7 @@ export function Gallery({ locale }: { locale: Locale }) {
     <div
       className="plate"
       role="group"
-      aria-label={ru ? "Галерея иллюстраций" : "Illustration gallery"}
+      aria-label={T("Illustration gallery", "Галерея иллюстраций", "Иллюстрациялар галереясы")}
       onKeyDown={(ev) => {
         if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
           ev.preventDefault();

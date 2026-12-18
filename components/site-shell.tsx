@@ -5,6 +5,7 @@ import { Breadcrumbs } from "./breadcrumbs";
 import { Header } from "./header";
 import { Motion } from "./motion";
 import { Wordmark } from "./icons";
+import { pick } from "@/lib/i18n";
 
 export function SiteShell({
   locale,
@@ -15,13 +16,13 @@ export function SiteShell({
   path: string;
   children: React.ReactNode;
 }) {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const prefix = localePrefix(locale);
   const home = path === "/";
   return (
     <div className={home ? "site home" : "site inner"}>
       <a href="#content" className="skip">
-        {ru ? "К содержанию" : "Skip to content"}
+        {T("Skip to content", "К содержанию", "Мазмұнға өту")}
       </a>
       <Motion />
       <Header locale={locale} path={path} />
@@ -36,10 +37,10 @@ export function SiteShell({
               <Wordmark />
             </Link>
             <div className="foot-links">
-              <Link href={prefix + "/references/"}>{ru ? "Литература" : "References"}</Link>
-              <Link href={prefix + "/glossary/"}>{ru ? "Глоссарий" : "Glossary"}</Link>
-              <Link href={prefix + "/prompts/"}>{ru ? "Промпты" : "Prompts"}</Link>
-              <Link href={prefix + "/about/"}>{ru ? "О проекте" : "About"}</Link>
+              <Link href={prefix + "/references/"}>{T("References", "Литература", "Әдебиет")}</Link>
+              <Link href={prefix + "/glossary/"}>{T("Glossary", "Глоссарий", "Глоссарий")}</Link>
+              <Link href={prefix + "/prompts/"}>{T("Prompts", "Промпты", "Промпттар")}</Link>
+              <Link href={prefix + "/about/"}>{T("About", "О проекте", "Жоба туралы")}</Link>
             </div>
           </div>
           <p className="foot-credit">
@@ -56,9 +57,11 @@ export function SiteShell({
             )}
           </p>
           <p>
-            {ru
-              ? "Учебный проект. Иллюстрации условны. Результаты симуляции нельзя использовать как медицинскую рекомендацию или научный прогноз."
-              : "Student project. Images are illustrative. Simulation results are neither medical advice nor validated scientific predictions."}
+            {T(
+              "Student project. Images are illustrative. Simulation results are neither medical advice nor validated scientific predictions.",
+              "Учебный проект. Иллюстрации условны. Результаты симуляции нельзя использовать как медицинскую рекомендацию или научный прогноз.",
+              "Оқу жобасы. Иллюстрациялар шартты. Симуляция нәтижелерін медициналық ұсыныс немесе ғылыми болжам ретінде пайдалануға болмайды.",
+            )}
           </p>
         </div>
       </footer>

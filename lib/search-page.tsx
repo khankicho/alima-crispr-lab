@@ -17,6 +17,12 @@ const text = {
     all: "Все страницы",
     kinds: { theory: "Теория", applications: "Применение", glossary: "Глоссарий", page: "Страница" },
   },
+  kk: {
+    title: "Іздеу",
+    intro: "Мақалаларды, қолдану мысалдарын және глоссарий терминдерін іздеңіз.",
+    all: "Барлық беттер",
+    kinds: { theory: "Теория", applications: "Қолданылуы", glossary: "Глоссарий", page: "Бет" },
+  },
 } as const;
 
 export function SearchPage({ locale }: { locale: Locale }) {

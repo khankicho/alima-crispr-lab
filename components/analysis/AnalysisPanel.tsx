@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { lt } from "@/lib/scoring/types";
+import { pick } from "@/lib/i18n";
 import {
   assessCellularSafety,
   exportScenariosToCsv,
@@ -83,7 +85,7 @@ function getInitialScenarios(locale: Locale): SavedScenario[] {
   return [
     buildScenario(
       "preset-a",
-      locale === "ru" ? "SpCas9 + плазмида (G1)" : "SpCas9 + plasmid (G1)",
+      pick(locale, { en: "SpCas9 + plasmid (G1)", ru: "SpCas9 + плазмида (G1)", kk: "SpCas9 + плазмида (G1)" }),
       s1
     ),
     buildScenario(
@@ -231,17 +233,21 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
           data-testid="from-simulation"
           className="rounded border border-zinc-300 bg-white p-3 text-sm dark:border-zinc-700 dark:bg-zinc-900"
         >
-          {locale === "ru"
-            ? "Параметры перенесены из симуляции: "
-            : "Parameters carried over from the simulation: "}
+          {pick(locale, {
+            en: "Parameters carried over from the simulation: ",
+            ru: "Параметры перенесены из симуляции: ",
+            kk: "Параметрлер симуляциядан көшірілді: ",
+          })}
           <span className="font-mono">{fromSimulation.applied.join(", ")}</span>
           {fromSimulation.repairPath && (
             <>
-              {locale === "ru" ? ". Выбранный путь репарации: " : ". Selected repair path: "}
+              {pick(locale, { en: ". Selected repair path: ", ru: ". Выбранный путь репарации: ", kk: ". Таңдалған репарация жолы: " })}
               <strong>{fromSimulation.repairPath}</strong>
-              {locale === "ru"
-                ? ". Распределение исходов ниже показывает все пути для этих параметров."
-                : ". The outcome distribution below shows all pathways for these parameters."}
+              {pick(locale, {
+                en: ". The outcome distribution below shows all pathways for these parameters.",
+                ru: ". Распределение исходов ниже показывает все пути для этих параметров.",
+                kk: ". Төмендегі нәтижелер таралуы осы параметрлер үшін барлық жолдарды көрсетеді.",
+              })}
             </>
           )}
         </p>
@@ -269,12 +275,12 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
             >
               {presetChoice === "from-simulation" && (
                 <option value="from-simulation">
-                  {locale === "ru" ? "Перенесено из симуляции" : "Carried over from the simulation"}
+                  {pick(locale, { en: "Carried over from the simulation", ru: "Перенесено из симуляции", kk: "Симуляциядан көшірілген" })}
                 </option>
               )}
               {presets.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.label[locale]}
+                  {lt(p.label, locale)}
                 </option>
               ))}
             </select>
@@ -481,9 +487,9 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
               {onTarget.factors.map((f) => (
                 <tr key={f.id} className="border-b border-zinc-200 dark:border-zinc-800">
                   <td className="py-2 pr-3">
-                    <div className="font-medium">{f.name[locale]}</div>
+                    <div className="font-medium">{lt(f.name, locale)}</div>
                     <div className="text-xs text-zinc-600 dark:text-zinc-400">
-                      {f.explanation[locale]}
+                      {lt(f.explanation, locale)}
                     </div>
                   </td>
                   <td className="py-2 pr-3 font-mono text-xs">{formatRawValue(f.rawValue, locale)}</td>
@@ -498,7 +504,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
 
         <HowCalculated
           locale={locale}
-          formula={onTarget.formulaSummary[locale]}
+          formula={lt(onTarget.formulaSummary, locale)}
           citations={onTarget.citations}
         />
       </section>
@@ -512,7 +518,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
           {copy.offTargetTitle}
         </h2>
         <p className="mt-2 rounded bg-zinc-100 p-2.5 text-xs text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-          {offTarget.datasetDisclaimer[locale]}
+          {lt(offTarget.datasetDisclaimer, locale)}
         </p>
 
         <div className="mt-3 flex flex-wrap gap-6 text-sm">
@@ -574,7 +580,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
 
         <HowCalculated
           locale={locale}
-          formula={offTarget.formulaSummary[locale]}
+          formula={lt(offTarget.formulaSummary, locale)}
           citations={offTarget.citations}
         />
       </section>
@@ -588,7 +594,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
           {copy.repairTitle}
         </h2>
         <p className="mt-2 rounded bg-zinc-100 p-2.5 text-xs text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-          {repair.simplifiedDisclaimer[locale]}
+          {lt(repair.simplifiedDisclaimer, locale)}
         </p>
 
         <div className="mt-3 flex flex-wrap gap-6 text-sm">
@@ -657,7 +663,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
                   key={m.deletionLength + "-" + m.sequence}
                   className="rounded border border-zinc-300 px-2 py-0.5 font-mono text-xs dark:border-zinc-700"
                 >
-                  {locale === "ru" ? "−" + m.deletionLength + " п.н. · микрогомология: " + m.sequence + " (скор " + m.score.toFixed(2) + ")" : "-" + m.deletionLength + " bp · MH: " + m.sequence + " (score " + m.score.toFixed(2) + ")"}
+                  {locale === "ru" ? "−" + m.deletionLength + " п.н. · микрогомология: " + m.sequence + " (скор " + m.score.toFixed(2) + ")" : locale === "kk" ? "−" + m.deletionLength + " н.ж. · микрогомология: " + m.sequence + " (скор " + m.score.toFixed(2) + ")" : "-" + m.deletionLength + " bp · MH: " + m.sequence + " (score " + m.score.toFixed(2) + ")"}
                 </span>
               ))}
             </div>
@@ -666,7 +672,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
 
         <HowCalculated
           locale={locale}
-          formula={repair.formulaSummary[locale]}
+          formula={lt(repair.formulaSummary, locale)}
           citations={repair.citations}
         />
       </section>
@@ -695,12 +701,12 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
                 className={"rounded border p-3 text-sm " + safetyBadgeClass(w.level)}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold">{w.title[locale]}</h3>
+                  <h3 className="font-semibold">{lt(w.title, locale)}</h3>
                   <span className="rounded border border-current px-2 py-0.5 text-xs font-medium">
                     {badgeText}
                   </span>
                 </div>
-                <p className="mt-2 leading-relaxed">{w.summary[locale]}</p>
+                <p className="mt-2 leading-relaxed">{lt(w.summary, locale)}</p>
                 <p className="mt-2 text-xs opacity-90">
                   <strong>{copy.triggeredBy}</strong> {w.triggeredBy.map((t) => formatTrigger(t, locale)).join("; ")}
                 </p>
@@ -726,7 +732,7 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
 
         <HowCalculated
           locale={locale}
-          formula={safety.formulaSummary[locale]}
+          formula={lt(safety.formulaSummary, locale)}
           citations={safety.citations}
         />
       </section>
@@ -851,7 +857,9 @@ export function AnalysisPanel({ locale }: AnalysisPanelProps) {
         <HowCalculated
           locale={locale}
           formula={
-            locale === "ru"
+            locale === "kk"
+              ? "Әр сақталған сценарий (2–4) 1–4 метрикалармен бірдей функциялар арқылы өз параметрлерімен қайта есептеледі. Осьтер: on-target скор / 100; ерекшелік = 1 / (1 + sum(CFD)); рамканы жылжытатын инделдер үлесі; дәл HDR өзгерісінің үлесі. Бөлек жиынтық балл жоқ: сценарийлер осы төрт шама бойынша салыстырылады, жоғары деңгейлі ескертулер саны қауіпсіздік чек-листінен алынады. JSON және CSV экспорты сол мәндерді қамтиды."
+              : locale === "ru"
               ? "Каждый сохранённый сценарий (2–4) пересчитывается теми же функциями, что и метрики 1–4, с его собственными параметрами. Оси: on-target скор / 100; специфичность = 1 / (1 + sum(CFD)); доля инделов со сдвигом рамки; доля точной правки HDR. Отдельного сводного балла нет: сценарии сравниваются по этим четырём величинам, число предупреждений высокого уровня берётся из чек-листа безопасности. Экспорт JSON и CSV содержит те же значения."
               : "Each saved scenario (2–4) is recomputed with the same functions as metrics 1–4, using its own parameters. Axes: on-target score / 100; specificity = 1 / (1 + sum(CFD)); frameshift indel fraction; precise HDR fraction. There is no separate composite score: scenarios are compared on these four quantities, and the high-level warning count comes from the safety checklist. JSON and CSV export contain the same values."
           }

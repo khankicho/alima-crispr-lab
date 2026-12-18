@@ -3,7 +3,8 @@
   "synthetic": true,
   "disclaimer": {
     "en": "Synthetic illustrative sequence panel for educational off-target scanning. These sequences, PAMs, and locus labels are NOT real human genomic coordinates or real gene annotations, and must not be used for experimental design.",
-    "ru": "Синтетический иллюстративный набор последовательностей для учебного сканирования off-target. Эти последовательности, PAM и названия локусов НЕ являются реальными координатами генома человека или аннотациями генов и не предназначены для планирования экспериментов."
+    "ru": "Синтетический иллюстративный набор последовательностей для учебного сканирования off-target. Эти последовательности, PAM и названия локусов НЕ являются реальными координатами генома человека или аннотациями генов и не предназначены для планирования экспериментов.",
+    "kk": "Off-target-ті оқу мақсатында сканерлеуге арналған синтетикалық иллюстративтік тізбектер жиынтығы. Бұл тізбектер, PAM және локус атаулары адам геномының нақты координаттары немесе гендердің нақты аннотациялары ЕМЕС және эксперименттерді жоспарлауға арналмаған."
   },
   "sourceNote": "Constructed synthetically within this repository to illustrate CFD-like positional mismatch scoring (Doench et al. 2016, DOI: 10.1038/nbt.3437) across 0–4 mismatches, seed vs PAM-distal positions, and canonical vs non-canonical PAMs.",
   "presets": [
@@ -11,7 +12,8 @@
       "id": "balanced-spcas9",
       "label": {
         "en": "Synthetic Preset 1 — Balanced 55% GC (SpCas9)",
-        "ru": "Синтетический пресет 1 — Сбалансированный GC 55% (SpCas9)"
+        "ru": "Синтетический пресет 1 — Сбалансированный GC 55% (SpCas9)",
+        "kk": "Синтетикалық пресет 1 — Теңгерімді GC 55% (SpCas9)"
       },
       "spacer": "GCACTGAGCTGGAGGTGAAG",
       "pam": "AGG",
@@ -23,7 +25,8 @@
       "id": "poly-t-low-gc",
       "label": {
         "en": "Synthetic Preset 2 — Poly-T (TTTT) & Low GC 25%",
-        "ru": "Синтетический пресет 2 — Поли-T (TTTT) и низкий GC 25%"
+        "ru": "Синтетический пресет 2 — Поли-T (TTTT) и низкий GC 25%",
+        "kk": "Синтетикалық пресет 2 — Поли-T (TTTT) және төмен GC 25%"
       },
       "spacer": "ATAGTTTTAATCAGATATTC",
       "pam": "TGG",
@@ -35,7 +38,8 @@
       "id": "high-gc-hairpin",
       "label": {
         "en": "Synthetic Preset 3 — High GC 80% & Hairpin",
-        "ru": "Синтетический пресет 3 — Высокий GC 80% и шпилька"
+        "ru": "Синтетический пресет 3 — Высокий GC 80% и шпилька",
+        "kk": "Синтетикалық пресет 3 — Жоғары GC 80% және шпилька"
       },
       "spacer": "GGCGCCAGCTAGCTGGCGCC",
       "pam": "CGG",
@@ -47,7 +51,8 @@
       "id": "cas12a-demo",
       "label": {
         "en": "Synthetic Preset 4 — 5'-TTTA PAM (Cas12a)",
-        "ru": "Синтетический пресет 4 — 5'-TTTA PAM (Cas12a)"
+        "ru": "Синтетический пресет 4 — 5'-TTTA PAM (Cas12a)",
+        "kk": "Синтетикалық пресет 4 — 5'-TTTA PAM (Cas12a)"
       },
       "spacer": "GTCAGTACGATCTGGACATG",
       "pam": "TTTA",

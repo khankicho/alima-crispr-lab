@@ -323,6 +323,7 @@ export function simulateRepairOutcomes(
     simplifiedDisclaimer: {
       en: "Simplified educational reimplementation of inDelphi / FORECasT concepts (microhomology-weighted MMEJ deletions, +1 templated insertion bias at A/T cut bases, and cell-cycle pathway balance). Not a trained ML predictor.",
       ru: "Упрощённая учебная реимплементация логики inDelphi / FORECasT (делеции MMEJ по микрогомологиям, смещение в пользу вставки +1 при A/T в точке разреза и баланс путей по фазе цикла). Это не обученный ML-предиктор.",
+      kk: "inDelphi / FORECasT логикасының жеңілдетілген оқу реимплементациясы (микрогомологиялар бойынша MMEJ делециялары, кесу нүктесінде A/T болғанда +1 инсерцияның басымдығы және цикл фазасы бойынша жолдар балансы). Бұл оқытылған ML-болжағыш емес.",
     },
     formulaSummary: {
       en:
@@ -347,6 +348,18 @@ export function simulateRepairOutcomes(
         "%) разыграны на N=" +
         numTrials +
         " детерминированных испытаниях (Mulberry32, seed=" +
+        seed +
+        ").",
+      kk:
+        "MH_score = len * (1 + 0.35 * GC) * exp(-d / 12). Жолдар үлесі (NHEJ=" +
+        nhejPct +
+        "%, MMEJ=" +
+        mmejPct +
+        "%, HDR=" +
+        hdrPct +
+        "%) N=" +
+        numTrials +
+        " детерминирленген сынақта ойнатылды (Mulberry32, seed=" +
         seed +
         ").",
     },

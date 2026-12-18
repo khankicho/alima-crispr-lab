@@ -4,6 +4,7 @@ import { Gallery } from "./gallery";
 import { Icon } from "./icons";
 import { listDocs, localePrefix, sectionHref, type Locale } from "@/lib/content";
 import references from "@/data/references.json";
+import { pick } from "@/lib/i18n";
 
 const features = [
   {
@@ -11,6 +12,7 @@ const features = [
     section: "theory",
     slug: "01-origins",
     ru: ["История", "Откуда взялся CRISPR"],
+    kk: ["Тарих", "CRISPR қайдан пайда болды"],
     en: ["Origins", "The origins of CRISPR"],
   },
   {
@@ -18,6 +20,7 @@ const features = [
     section: "theory",
     slug: "02-cas9-mechanics",
     ru: ["Механика", "Как устроен белок Cas9"],
+    kk: ["Механика", "Cas9 ақуызы қалай құрылған"],
     en: ["Mechanics", "Inside the Cas9 protein"],
   },
   {
@@ -25,6 +28,7 @@ const features = [
     section: "applications",
     slug: "01-casgevy-exa-cel",
     ru: ["Медицина", "Генная терапия болезней крови"],
+    kk: ["Медицина", "Қан ауруларының гендік терапиясы"],
     en: ["Medicine", "Gene therapy for blood disorders"],
   },
   {
@@ -32,17 +36,18 @@ const features = [
     section: "applications",
     slug: "07-gaba-tomato-sicilian-rouge",
     ru: ["Агробиология", "Новый сорт томатов в Японии"],
+    kk: ["Агробиология", "Жапониядағы қызанақтың жаңа сорты"],
     en: ["Agriculture", "A new tomato variety in Japan"],
   },
 ] as const;
 
 export function Atlas({ locale }: { locale: Locale }) {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const prefix = localePrefix(locale);
   const stats = [
-    [listDocs("theory", locale).length, ru ? "глав теории" : "chapters", "theory"],
-    [listDocs("applications", locale).length, ru ? "примеров" : "case studies", "applications"],
-    [references.length, ru ? "источник" : "references", "references"],
+    [listDocs("theory", locale).length, T("chapters", "глав теории", "теория тарауы"), "theory"],
+    [listDocs("applications", locale).length, T("case studies", "примеров", "мысал"), "applications"],
+    [references.length, T("references", "источник", "дереккөз"), "references"],
   ] as const;
   return (
     <SiteShell locale={locale} path="/">
@@ -51,24 +56,26 @@ export function Atlas({ locale }: { locale: Locale }) {
           <div className="hero-copy">
             <div className="kicker">
               <i />
-              {ru ? "Интерактивный атлас генетики" : "Interactive genetics atlas"}
+              {T("Interactive genetics atlas", "Интерактивный атлас генетики", "Генетиканың интерактивті атласы")}
             </div>
             <h1 id="hero-title">
               CRISPR <span>AI Lab</span>
             </h1>
             <p>
-              {ru
-                ? "Как работает редактирование генома? Проследите путь от клетки до молекулы ДНК и узнайте, где уже применяют CRISPR."
-                : "How does genome editing work? Zoom in from a cell to a strand of DNA and discover where CRISPR is already in use."}
+              {T(
+                "How does genome editing work? Zoom in from a cell to a strand of DNA and discover where CRISPR is already in use.",
+                "Как работает редактирование генома? Проследите путь от клетки до молекулы ДНК и узнайте, где уже применяют CRISPR.",
+                "Геномды редакциялау қалай жұмыс істейді? Жасушадан ДНҚ молекуласына дейінгі жолды бақылап, CRISPR қайда қолданылып жүргенін біліңіз.",
+              )}
             </p>
             <div className="start">
               <Link className="go" href={prefix + "/simulation/"}>
                 <Icon name="play" size={17} />
-                {ru ? "Запустить симуляцию" : "Start simulation"}
+                {T("Start simulation", "Запустить симуляцию", "Симуляцияны іске қосу")}
               </Link>
               <Link href={prefix + "/theory/"}>
                 <Icon name="book" size={19} />
-                {ru ? "Изучить теорию" : "Explore the theory"}
+                {T("Explore the theory", "Изучить теорию", "Теорияны зерттеу")}
               </Link>
             </div>
             <div className="metrics">
@@ -84,9 +91,9 @@ export function Atlas({ locale }: { locale: Locale }) {
       </section>
       <section className="wrap featured">
         <div className="section-top">
-          <h2>{ru ? "Избранные материалы" : "Featured reading"}</h2>
+          <h2>{T("Featured reading", "Избранные материалы", "Таңдаулы материалдар")}</h2>
           <Link href={prefix + "/search/"}>
-            {ru ? "Все материалы" : "All materials"} <Icon name="arrow" size={19} />
+            {T("All materials", "Все материалы", "Барлық материалдар")} <Icon name="arrow" size={19} />
           </Link>
         </div>
         <div className="stories">

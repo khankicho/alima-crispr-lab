@@ -104,6 +104,56 @@ const T = {
     micro: "микрогомология",
     donor: "донор",
   },
+  kk: {
+    membrane: "плазмалық мембрана",
+    cytoplasm: "цитоплазма",
+    nucleus: "ядро",
+    envelope: "ядро қабықшасы",
+    nucleolus: "ядрошық",
+    pore: "ядролық тесік",
+    zoom: "ядроға жақындау",
+    chromatin: "хроматин: нуклеосомалардағы ДНҚ",
+    chromosome: "конденсацияланған хромосома",
+    helix: "B-ДНҚ қос спиралі",
+    backbone: "қант-фосфат қаңқасы",
+    major: "үлкен ойық",
+    minor: "кіші ойық",
+    hbonds: "A–T: 2 сутектік байланыс, G–C: 3",
+    spacer: "спейсер (гид), 20 нт",
+    scaffold: "скаффолд (tracrRNA-дан)",
+    cas12aScaffold: "тура қайталау",
+    seed: "seed, PAM жанындағы 8–12 нт",
+    fromPam: "жұптасу PAM-нан басталып, seed арқылы жүреді",
+    scan: "Cas9–gRNA PAM іздеп ДНҚ-ны сканерлейді",
+    grna: "gRNA",
+    cas9: "Cas9",
+    rloop: "R-ілмек: ығыстырылған нысана емес тізбек",
+    pairing: "gRNA мен нысана-тізбектің дуплексі",
+    unwind: "ДНҚ тарқатылған",
+    target: "нысана-тізбек",
+    nonTarget: "нысана емес тізбек",
+    blunt: "доғал ұшты DSB, PAM-ға дейін 3 н.ж.",
+    staggered: "PAM-нан алыс сатылы DSB, 5′-шығыңқы ұш",
+    cutNt: "нысана емес тізбекті кеседі",
+    cutT: "нысана-тізбекті кеседі",
+    fork: "DSB: қай репарация жолы?",
+    nhejSteps: ["Ku70/80", "DNA-PKcs", "LIG4/XRCC4"],
+    nhejOut: "инделдер, жиі +1 инсерция; рамканың жылжуы генді өшіруі мүмкін",
+    mmejSteps: ["резекция", "микрогомологиялардың жұптасуы", "флэптерді жою, лигирлеу"],
+    mmejOut: "қысқа гомологиялар арасындағы делециялар",
+    hdrSteps: ["ұштардың резекциясы", "RAD51 филаменті", "донорлық матрица (ssODN / плазмида)"],
+    hdrOut: "дәл өзгеріс; негізінен S/G2 фазасында",
+    chosen: "таңдалды",
+    pool: "редакцияланған жасушалар пулы",
+    wt: "WT аллелі",
+    indel: "инделі бар аллель",
+    precise: "дәл өзгеріс",
+    mosaic: "мозаикалық пул: жасушалар әртүрлі аллельдер алып жүреді",
+    analysis: "талдау панеліне өту",
+    noPam: "бұл нысана үшін PAM жоқ",
+    micro: "микрогомология",
+    donor: "донор",
+  },
 } as const;
 
 type Labels = (typeof T)[SimLocale];
@@ -275,7 +325,7 @@ export function Scene(props: SceneProps) {
   const { step } = props;
   return (
     <svg viewBox="0 0 720 420" role="img" className="block h-auto w-full" style={{ maxWidth: "100%" }}>
-      <title>{props.locale === "ru" ? `Сцена шага ${step}` : `Scene for step ${step}`}</title>
+      <title>{props.locale === "ru" ? `Сцена шага ${step}` : props.locale === "kk" ? `${step}-қадам сахнасы` : `Scene for step ${step}`}</title>
       {ARROWS}
       <style>{`@media (prefers-reduced-motion: no-preference) { .sim-rloop { animation: sim-lift 3.4s ease-in-out infinite; } .sim-cut { animation: sim-pulse 2.2s ease-in-out infinite; } .sim-helix { animation: sim-drift 5.5s ease-in-out infinite; } .sim-open-l { animation: sim-part-l 3.6s ease-in-out infinite; } .sim-open-r { animation: sim-part-r 3.6s ease-in-out infinite; } .sim-ku { animation: sim-settle 4.2s ease-in-out infinite; } .sim-donor { animation: sim-approach 4.4s ease-in-out infinite; } .sim-join { animation: sim-pulse 3s ease-in-out infinite; } } @keyframes sim-lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } } @keyframes sim-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } } @keyframes sim-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } } @keyframes sim-part-l { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-7px); } } @keyframes sim-part-r { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } } @keyframes sim-settle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } } @keyframes sim-approach { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-2px); } }`}</style>
       <rect className="sim-bg" x="0" y="0" width="720" height="420" fill={step === 4 || step === 5 || step === 6 ? "#f3ead7" : "#ffffff"} />

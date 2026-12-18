@@ -113,7 +113,7 @@ export function SimulationPlayer({ locale }: { locale: SimLocale }) {
   });
   if (site) analysisQuery.set("pam", site.pamSequence);
   if (state.repairPath) analysisQuery.set("repair", state.repairPath);
-  const analysisHref = `${locale === "ru" ? "/ru/analysis/" : "/analysis/"}?${analysisQuery.toString()}`;
+  const analysisHref = `${locale === "en" ? "" : "/" + locale}/analysis/?${analysisQuery.toString()}`;
 
   const btn =
     "rounded border border-zinc-400 bg-white px-3 py-2 text-sm hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50";
@@ -161,7 +161,7 @@ export function SimulationPlayer({ locale }: { locale: SimLocale }) {
             </h2>
             <button type="button" aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
               <Icon name={zoom ? "close" : "expand"} size={16} />
-              {locale === "ru" ? (zoom ? "Уменьшить" : "Увеличить") : zoom ? "Zoom out" : "Zoom in"}
+              {locale === "ru" ? (zoom ? "Уменьшить" : "Увеличить") : locale === "kk" ? (zoom ? "Кішірейту" : "Үлкейту") : zoom ? "Zoom out" : "Zoom in"}
             </button>
           </div>
           <div
@@ -206,7 +206,7 @@ export function SimulationPlayer({ locale }: { locale: SimLocale }) {
             {!diagram && !reducedMotion && (
               <button type="button" className="scene-switch" onClick={() => setReplay((n) => n + 1)}>
                 <Icon name="play" size={14} />
-                {locale === "ru" ? "Повторить шаг" : "Replay step"}
+                {locale === "ru" ? "Повторить шаг" : locale === "kk" ? "Қадамды қайталау" : "Replay step"}
               </button>
             )}
             <button
@@ -219,7 +219,7 @@ export function SimulationPlayer({ locale }: { locale: SimLocale }) {
               }}
             >
               <Icon name="book" size={15} />
-              {locale === "ru" ? (diagram ? "Анимация" : "Схема") : diagram ? "Animation" : "Diagram"}
+              {locale === "ru" ? (diagram ? "Анимация" : "Схема") : locale === "kk" ? (diagram ? "Анимация" : "Схема") : diagram ? "Animation" : "Diagram"}
             </button>
           </div>
           {atFork && (

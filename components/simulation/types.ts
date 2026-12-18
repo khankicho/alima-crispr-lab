@@ -128,7 +128,7 @@ export interface SimulationState {
  */
 export interface StepTextSlots {
   step: SimulationStep;
-  whatHappens: { en: string[]; ru: string[] };
-  keyMolecules: { en: string[]; ru: string[] };
-  footnotes: { en: string[]; ru: string[] };
+  whatHappens: { en: string[]; ru: string[]; kk: string[] };
+  keyMolecules: { en: string[]; ru: string[]; kk: string[] };
+  footnotes: { en: string[]; ru: string[]; kk: string[] };
 }

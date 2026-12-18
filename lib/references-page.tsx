@@ -8,20 +8,20 @@ import {
   type Reference,
 } from "@/lib/references";
 
-export const topicLabels: Record<string, { en: string; ru: string }> = {
-  specificity: { en: "Specificity and off-targets", ru: "Специфичность и нецелевые эффекты" },
-  mechanics: { en: "Cas9 mechanics", ru: "Механика Cas9" },
-  ml: { en: "Machine learning and prediction", ru: "Машинное обучение и предсказание" },
-  repair: { en: "DNA repair", ru: "Репарация ДНК" },
-  origins: { en: "Origins and biology of CRISPR", ru: "Происхождение и биология CRISPR" },
-  clinical: { en: "Clinical applications", ru: "Клиническое применение" },
-  agriculture: { en: "Agriculture", ru: "Сельское хозяйство" },
-  research: { en: "Research tools", ru: "Исследовательские инструменты" },
-  "base-editing": { en: "Base editing", ru: "Редактирование оснований" },
-  "crispri-a": { en: "CRISPRi / CRISPRa", ru: "CRISPRi / CRISPRa" },
-  ethics: { en: "Ethics", ru: "Этика" },
-  "prime-editing": { en: "Prime editing", ru: "Прайм-редактирование" },
-  "epigenome-editing": { en: "Epigenome editing", ru: "Эпигеномное редактирование" },
+export const topicLabels: Record<string, { en: string; ru: string; kk: string }> = {
+  specificity: { en: "Specificity and off-targets", ru: "Специфичность и нецелевые эффекты", kk: "Ерекшелік және нысанадан тыс әсерлер" },
+  mechanics: { en: "Cas9 mechanics", ru: "Механика Cas9", kk: "Cas9 механикасы" },
+  ml: { en: "Machine learning and prediction", ru: "Машинное обучение и предсказание", kk: "Машиналық оқыту және болжау" },
+  repair: { en: "DNA repair", ru: "Репарация ДНК", kk: "ДНҚ репарациясы" },
+  origins: { en: "Origins and biology of CRISPR", ru: "Происхождение и биология CRISPR", kk: "CRISPR-дың шығу тегі мен биологиясы" },
+  clinical: { en: "Clinical applications", ru: "Клиническое применение", kk: "Клиникалық қолдану" },
+  agriculture: { en: "Agriculture", ru: "Сельское хозяйство", kk: "Ауыл шаруашылығы" },
+  research: { en: "Research tools", ru: "Исследовательские инструменты", kk: "Зерттеу құралдары" },
+  "base-editing": { en: "Base editing", ru: "Редактирование оснований", kk: "Негіздерді редакциялау" },
+  "crispri-a": { en: "CRISPRi / CRISPRa", ru: "CRISPRi / CRISPRa", kk: "CRISPRi / CRISPRa" },
+  ethics: { en: "Ethics", ru: "Этика", kk: "Этика" },
+  "prime-editing": { en: "Prime editing", ru: "Прайм-редактирование", kk: "Прайм-редакциялау" },
+  "epigenome-editing": { en: "Epigenome editing", ru: "Эпигеномное редактирование", kk: "Эпигеномды редакциялау" },
 };
 
 export function topicLabel(topic: string, locale: Locale) {
@@ -54,6 +54,19 @@ const text = {
     yearTitle: (y: number) => `Литература: ${y}`,
     back: "Вся литература",
     count: (n: number) => `Записей: ${n}`,
+  },
+  kk: {
+    title: "Әдебиет",
+    intro: (n: number) =>
+      `Жазбалар саны: ${n}. Тізімде тек Crossref арқылы тексерілген (verified) жазбалар бар. Тақырып немесе жыл бойынша сүзіңіз не бүкіл тізімді жүктеп алыңыз.`,
+    topics: "Тақырыптар",
+    years: "Жылдар",
+    all: "Барлық әдебиет",
+    download: "Жүктеп алу",
+    topicTitle: (t: string) => `Әдебиет: ${t}`,
+    yearTitle: (y: number) => `Әдебиет: ${y}`,
+    back: "Барлық әдебиет",
+    count: (n: number) => `Жазбалар саны: ${n}`,
   },
 } as const;
 

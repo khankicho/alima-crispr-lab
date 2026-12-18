@@ -216,7 +216,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
   const factors: OnTargetFactor[] = [
     {
       id: "gc_content",
-      name: { en: "GC content (40–60% optimal)", ru: "GC-состав (оптимум 40–60%)" },
+      name: { en: "GC content (40–60% optimal)", ru: "GC-состав (оптимум 40–60%)", kk: "GC-құрамы (оңтайлысы 40–60%)" },
       rawValue: Math.round(gcFrac * 100) + "% (" + gcCount + "/20 nt)",
       subscore: round4(gcSubscore),
       weight: 0.28,
@@ -226,6 +226,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       explanation: {
         en: "Extreme GC (<40% or >60%) reduces Cas9 loading and R-loop stability in Doench et al. 2016.",
         ru: "Экстремальный GC (<40% или >60%) снижает стабильность R-петли и активность Cas9 (Doench et al. 2016).",
+        kk: "Шекті GC (<40% немесе >60%) R-ілмектің тұрақтылығын және Cas9 белсенділігін төмендетеді (Doench et al. 2016).",
       },
     },
     {
@@ -233,6 +234,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       name: {
         en: "Positional nucleotide preferences",
         ru: "Позиционные предпочтения нуклеотидов",
+        kk: "Нуклеотидтердің позициялық басымдықтары",
       },
       rawValue: "sum = " + posSign + rawPosSum.toFixed(2) + " (PAM-proximal: " + proximalBases.join("") + ")",
       subscore: round4(posSubscore),
@@ -242,6 +244,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       explanation: {
         en: "PAM-proximal bases strongly influence cleavage efficiency (e.g., G favored and C disfavored at position 20 immediately 5' of NGG).",
         ru: "Нуклеотиды у PAM сильно влияют на эффективность разреза (например, G предпочтителен, а C нежелателен в позиции 20 у NGG).",
+        kk: "PAM жанындағы нуклеотидтер кесу тиімділігіне қатты әсер етеді (мысалы, NGG жанындағы 20-позицияда G қолайлы, ал C қолайсыз).",
       },
     },
     {
@@ -249,6 +252,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       name: {
         en: "Poly-T (TTTT) & homopolymer check",
         ru: "Проверка поли-T (TTTT) и гомополимеров",
+        kk: "Поли-T (TTTT) және гомополимерлерді тексеру",
       },
       rawValue: motifLabel === "none" ? "No TTTT / GGGG motif" : "Detected " + motifLabel + " (" + delivery + ")",
       subscore: round4(polyTSubscore),
@@ -259,6 +263,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       explanation: {
         en: "Four consecutive T bases act as an RNA Polymerase III termination signal for U6/H1-driven sgRNAs; synthetic RNP delivery partially mitigates this.",
         ru: "Четыре T подряд служат терминатором РНК-полимеразы III для U6/H1-промоторов; доставка готового RNP частично снимает это ограничение.",
+        kk: "Қатар тұрған төрт T U6/H1 промоторлары үшін РНҚ-полимераза III терминаторы болып табылады; дайын RNP жеткізу бұл шектеуді ішінара алып тастайды.",
       },
     },
     {
@@ -266,6 +271,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       name: {
         en: "Spacer & scaffold secondary structure",
         ru: "Вторичная структура спейсера и scaffold",
+        kk: "Спейсер мен scaffold-тың екіншілік құрылымы",
       },
       rawValue: "hairpin stem " + selfStem + " nt; scaffold-pairing " + scaffoldStem + " nt",
       subscore: round4(structSubscore),
@@ -276,6 +282,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       explanation: {
         en: "Self-complementary hairpins or base-pairing between the spacer and the tracrRNA scaffold disrupt the active guide conformation.",
         ru: "Самокомплементарные шпильки или спаривание спейсера с tracrRNA-scaffold нарушают активную конформацию гидовой РНК.",
+        kk: "Өзіне-өзі комплементар шпилькалар немесе спейсердің tracrRNA-scaffold-пен жұптасуы гидтік РНҚ-ның белсенді конформациясын бұзады.",
       },
     },
     {
@@ -283,6 +290,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       name: {
         en: "Nuclease PAM compatibility",
         ru: "Совместимость PAM с нуклеазой",
+        kk: "PAM-ның нуклеазамен үйлесімділігі",
       },
       rawValue: pam + " vs " + pamEval.expected + " (" + pamEval.status + ")",
       subscore: round4(pamEval.subscore),
@@ -292,6 +300,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
       explanation: {
         en: "Target recognition requires a PAM compatible with the selected nuclease variant (NGG for SpCas9, NNGRRT for SaCas9, 5'-TTTV for Cas12a).",
         ru: "Распознавание мишени требует PAM, совместимого с выбранной нуклеазой (NGG для SpCas9, NNGRRT для SaCas9, 5'-TTTV для Cas12a).",
+        kk: "Нысананы тану таңдалған нуклеазамен үйлесімді PAM-ды қажет етеді (SpCas9 үшін NGG, SaCas9 үшін NNGRRT, Cas12a үшін 5'-TTTV).",
       },
     },
   ];
@@ -314,6 +323,7 @@ export function scoreOnTarget(input: OnTargetInput): OnTargetResult {
     formulaSummary: {
       en: "Score = 0.28*GC + 0.26*Positional + 0.20*PolyT + 0.16*Structure + 0.10*PAM. Illustrative heuristic inspired by Rule Set 2 (Doench et al. 2016, DOI: 10.1038/nbt.3437).",
       ru: "Скор = 0.28*GC + 0.26*Позиции + 0.20*Поли-T + 0.16*Структура + 0.10*PAM. Иллюстративная эвристика в духе Rule Set 2 (Doench et al. 2016, DOI: 10.1038/nbt.3437).",
+      kk: "Скор = 0.28*GC + 0.26*Позициялар + 0.20*Поли-T + 0.16*Құрылым + 0.10*PAM. Rule Set 2 рухындағы иллюстративтік эвристика (Doench et al. 2016, DOI: 10.1038/nbt.3437).",
     },
     citations,
   };

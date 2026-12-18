@@ -23,6 +23,12 @@ const pages: Record<Locale, { title: string; route: string; text: string }[]> = 
     { title: "Литература", route: "references", text: "Библиография со ссылками на DOI, фильтры по теме и году." },
     { title: "О проекте", route: "about", text: "Методология, источники, дисклеймеры и лицензия." },
   ],
+  kk: [
+    { title: "Симуляция", route: "simulation", text: "CRISPR редакциялауының қадамдық иллюстративтік талдауы." },
+    { title: "Талдау", route: "analysis", text: "Редакциялаудың тиімділігі мен қауіпсіздігін бағалау әдістері." },
+    { title: "Әдебиет", route: "references", text: "DOI сілтемелері бар библиография, тақырып және жыл бойынша сүзгілер." },
+    { title: "Жоба туралы", route: "about", text: "Әдістеме, дереккөздер, ескертулер және лицензия." },
+  ],
 };
 
 function plainText(mdx: string) {

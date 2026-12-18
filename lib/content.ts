@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-export const locales = ["en", "ru"] as const;
+export const locales = ["en", "ru", "kk"] as const;
 export type Locale = (typeof locales)[number];
 
 export const sections = ["theory", "applications"] as const;

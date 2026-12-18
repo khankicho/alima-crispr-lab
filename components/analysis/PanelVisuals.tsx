@@ -3,6 +3,8 @@
  * Display only: every number comes from the same scoring results shown in the tables.
  */
 import type { Locale, OffTargetHit, OnTargetFactor, RepairOutcomeAllele } from "@/lib/scoring/types";
+import { pick } from "@/lib/i18n";
+import { lt } from "@/lib/scoring/types";
 import { formatAlleleLabel } from "./display-locale";
 
 const INDIGO = "#3730a3";
@@ -17,9 +19,9 @@ export const PATHWAY_COLORS = {
 
 /** Compact label for the histogram axis; the full label stays in the list below and in the bar tooltip. */
 function shortAlleleLabel(o: RepairOutcomeAllele, locale: Locale): string {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const n = Math.abs(o.deltaLength);
-  const unit = ru ? "п.н." : "bp";
+  const unit = T("bp", "п.н.", "н.ж.");
   if (o.category === "HDR") return "HDR 0 " + unit;
   if (o.category === "NHEJ-ins") return "+" + n + " " + unit + " NHEJ";
   if (o.category === "NHEJ-del") return "−" + n + " " + unit + " NHEJ";
@@ -47,7 +49,7 @@ const VIZ = { NHEJ: "#818cf8", MMEJ: "#fbbf24", HDR: "#34d399" } as const;
 
 /** Large score dial plus specificity and repair-pathway cards. */
 export function ScoreSummary({ locale, scorePercent, specificity, pathways }: SummaryProps) {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const r = 54;
   const c = 2 * Math.PI * r;
   const frac = Math.max(0, Math.min(1, scorePercent / 100));
@@ -57,9 +59,9 @@ export function ScoreSummary({ locale, scorePercent, specificity, pathways }: Su
   const dc = 2 * Math.PI * dr;
   let acc = 0;
   return (
-    <section aria-label={ru ? "Сводка результатов" : "Results summary"} className="viz-summary grid gap-4 md:grid-cols-3">
+    <section aria-label={T("Results summary", "Сводка результатов", "Нәтижелер жиынтығы")} className="viz-summary grid gap-4 md:grid-cols-3">
       <div className={card + " flex items-center gap-4"}>
-        <svg viewBox="0 0 140 140" className="h-32 w-32 shrink-0" role="img" aria-label={(ru ? "Скор on-target " : "On-target score ") + scorePercent.toFixed(1) + " / 100"}>
+        <svg viewBox="0 0 140 140" className="h-32 w-32 shrink-0" role="img" aria-label={(T("On-target score ", "Скор on-target ", "On-target скоры ")) + scorePercent.toFixed(1) + " / 100"}>
           <defs>
             <linearGradient id="viz-gauge" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#2dd4bf" />
@@ -111,14 +113,14 @@ export function ScoreSummary({ locale, scorePercent, specificity, pathways }: Su
           </text>
         </svg>
         <div>
-          <p className="viz-kicker">{ru ? "On-target" : "On-target"}</p>
-          <p className="viz-title">{ru ? "Эффективность" : "Efficiency"}</p>
-          <p className="viz-note">{ru ? "Иллюстративный скор по факторам ниже." : "Illustrative score from the factors below."}</p>
+          <p className="viz-kicker">{T("On-target", "On-target", "On-target")}</p>
+          <p className="viz-title">{T("Efficiency", "Эффективность", "Тиімділік")}</p>
+          <p className="viz-note">{T("Illustrative score from the factors below.", "Иллюстративный скор по факторам ниже.", "Төмендегі факторлар бойынша иллюстративтік скор.")}</p>
         </div>
       </div>
 
       <div className={card}>
-        <p className="viz-kicker">{ru ? "Сводная специфичность" : "Aggregate specificity"}</p>
+        <p className="viz-kicker">{T("Aggregate specificity", "Сводная специфичность", "Жиынтық ерекшелік")}</p>
         <p className="viz-big">
           {(spec * 100).toFixed(1)}
           <small>%</small>
@@ -157,14 +159,14 @@ export function ScoreSummary({ locale, scorePercent, specificity, pathways }: Su
             return el;
           })}
           <text x="50" y="47" textAnchor="middle" fontSize="9" fill="#94a3b8" letterSpacing="0.8">
-            {ru ? "ПУТИ" : "PATHS"}
+            {T("PATHS", "ПУТИ", "ЖОЛДАР")}
           </text>
           <text x="50" y="60" textAnchor="middle" fontSize="9" fill="#94a3b8" letterSpacing="0.8">
             DSB
           </text>
         </svg>
         <ul className="w-full space-y-1.5 text-sm">
-          <li className="viz-kicker mb-2">{ru ? "Пути репарации" : "Repair pathways"}</li>
+          <li className="viz-kicker mb-2">{T("Repair pathways", "Пути репарации", "Репарация жолдары")}</li>
           {(["NHEJ", "MMEJ", "HDR"] as const).map((k) => (
             <li key={k} className="flex items-center justify-between gap-2 text-slate-200">
               <span className="inline-flex items-center gap-2">
@@ -182,17 +184,17 @@ export function ScoreSummary({ locale, scorePercent, specificity, pathways }: Su
 
 /** One bar per on-target factor: filled part is its weighted contribution, track is its weight. */
 export function FactorBars({ locale, factors }: { locale: Locale; factors: readonly OnTargetFactor[] }) {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const maxWeight = Math.max(...factors.map((f) => f.weight), 0.01);
   return (
     <figure className="viz-panel mt-4" data-testid="factor-bars">
       <figcaption className="viz-kicker">
-        {ru ? "Вклад каждого фактора в скор, в пунктах из 100" : "Contribution of each factor to the score, in points out of 100"}
+        {T("Contribution of each factor to the score, in points out of 100", "Вклад каждого фактора в скор, в пунктах из 100", "Әр фактордың скорға үлесі, 100 ұпайдан")}
       </figcaption>
       <ul className="mt-4 space-y-3.5">
         {factors.map((f) => (
           <li key={f.id} className="grid gap-1 sm:grid-cols-[minmax(0,15rem)_1fr_auto] sm:items-center sm:gap-3">
-            <span className="text-sm text-slate-200">{f.name[locale]}</span>
+            <span className="text-sm text-slate-200">{lt(f.name, locale)}</span>
             <span className="viz-bar" aria-hidden="true">
               <span className="viz-bar-max" style={{ width: `${(f.weight / maxWeight) * 100}%` }} />
               <span className="viz-bar-fill" style={{ width: `${(Math.max(0, f.contribution) / maxWeight) * 100}%` }} />
@@ -204,9 +206,11 @@ export function FactorBars({ locale, factors }: { locale: Locale; factors: reado
         ))}
       </ul>
       <p className="viz-note mt-3">
-        {ru
-          ? "Светящаяся полоса — вклад фактора, пунктирная рамка — его максимальный вес."
-          : "The glowing bar is the factor's contribution; the dashed outline is its maximum weight."}
+        {T(
+          "The glowing bar is the factor's contribution; the dashed outline is its maximum weight.",
+          "Светящаяся полоса — вклад фактора, пунктирная рамка — его максимальный вес.",
+          "Жарқыраған жолақ — фактордың үлесі, үзік жиек — оның ең үлкен салмағы.",
+        )}
       </p>
     </figure>
   );
@@ -214,15 +218,15 @@ export function FactorBars({ locale, factors }: { locale: Locale; factors: reado
 
 /** Mismatch map: one row per off-target site, 20 spacer positions plus the PAM, CFD-like score as a bar. */
 export function MismatchMap({ locale, hits }: { locale: Locale; hits: readonly OffTargetHit[] }) {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const rows = hits.slice(0, 12);
   if (rows.length === 0) return null;
   return (
     <figure className="viz-panel mt-4" data-testid="mismatch-map">
       <figcaption className="viz-kicker">
-        {ru ? "Карта мисматчей: позиции 1–20 спейсера (5′→3′) и PAM" : "Mismatch map: spacer positions 1–20 (5′→3′) and PAM"}
+        {T("Mismatch map: spacer positions 1–20 (5′→3′) and PAM", "Карта мисматчей: позиции 1–20 спейсера (5′→3′) и PAM", "Мисматчтар картасы: спейсердің 1–20 позициялары (5′→3′) және PAM")}
       </figcaption>
-      <div className="viz-mm" role="img" aria-label={ru ? "Позиции мисматчей для каждого off-target сайта" : "Mismatch positions for each off-target site"}>
+      <div className="viz-mm" role="img" aria-label={T("Mismatch positions for each off-target site", "Позиции мисматчей для каждого off-target сайта", "Әр off-target сайт үшін мисматч позициялары")}>
         <div className="viz-mm-row viz-mm-head" aria-hidden="true">
           {Array.from({ length: 20 }, (_, i) => (
             <span key={i}>{i + 1 === 1 || (i + 1) % 5 === 0 ? i + 1 : ""}</span>
@@ -235,7 +239,7 @@ export function MismatchMap({ locale, hits }: { locale: Locale; hits: readonly O
             {Array.from({ length: 20 }, (_, i) => {
               const mm = h.mismatchPositions.includes(i + 1);
               return (
-                <span key={i} className={mm ? "cell mm" : "cell"} title={(mm ? (ru ? "мисматч" : "mismatch") : "match") + " · " + (i + 1) + " · " + h.sequence[i]}>
+                <span key={i} className={mm ? "cell mm" : "cell"} title={(mm ? (T("mismatch", "мисматч", "мисматч")) : "match") + " · " + (i + 1) + " · " + h.sequence[i]}>
                   {h.sequence[i]}
                 </span>
               );
@@ -249,9 +253,11 @@ export function MismatchMap({ locale, hits }: { locale: Locale; hits: readonly O
         ))}
       </div>
       <p className="viz-note mt-3">
-        {ru
-          ? "Красные клетки — несовпадения с гидом. Чем ближе к PAM, тем сильнее мисматч снижает разрез."
-          : "Red cells are mismatches to the guide. The closer to the PAM, the more a mismatch lowers cutting."}
+        {T(
+          "Red cells are mismatches to the guide. The closer to the PAM, the more a mismatch lowers cutting.",
+          "Красные клетки — несовпадения с гидом. Чем ближе к PAM, тем сильнее мисматч снижает разрез.",
+          "Қызыл ұяшықтар — гидпен сәйкессіздіктер. PAM-ға неғұрлым жақын болса, мисматч кесуді соғұрлым көбірек төмендетеді.",
+        )}
       </p>
     </figure>
   );
@@ -267,15 +273,15 @@ export function AlleleHistogram({
   outcomes: readonly RepairOutcomeAllele[];
   numTrials: number;
 }) {
-  const ru = locale === "ru";
+  const T = (en: string, ru: string, kk: string) => pick(locale, { en, ru, kk });
   const shown = outcomes.slice(0, 10);
   const max = Math.max(...shown.map((o) => o.frequency), 0.0001);
   return (
     <figure className="viz-panel mt-5" data-testid="allele-histogram">
       <figcaption className="viz-kicker">
-        {ru ? "Гистограмма аллелей" : "Allele histogram"}
+        {T("Allele histogram", "Гистограмма аллелей", "Аллельдер гистограммасы")}
       </figcaption>
-      <div className="viz-hist mt-3 flex items-end gap-2 overflow-x-auto pb-0" role="list" aria-label={ru ? "Частоты аллелей" : "Allele frequencies"}>
+      <div className="viz-hist mt-3 flex items-end gap-2 overflow-x-auto pb-0" role="list" aria-label={T("Allele frequencies", "Частоты аллелей", "Аллельдер жиілігі")}>
         {shown.map((o) => {
           const pct = o.frequency * 100;
           const h = Math.max(2, (o.frequency / max) * 150);

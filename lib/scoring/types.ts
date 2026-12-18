@@ -3,11 +3,17 @@
  * Aligned with TZ.md sections 5 and 6; zero runtime dependencies on UI or simulation modules.
  */
 
-export type Locale = "en" | "ru";
+export type Locale = "en" | "ru" | "kk";
 
 export interface LocalizedText {
   en: string;
   ru: string;
+  kk?: string;
+}
+
+/** Text for the locale; Kazakh falls back to Russian. */
+export function lt(t: LocalizedText, locale: Locale): string {
+  return locale === "kk" ? (t.kk ?? t.ru) : t[locale];
 }
 
 export type NucleaseId = "SpCas9" | "SpCas9-HF1" | "eSpCas9" | "SaCas9" | "Cas12a";

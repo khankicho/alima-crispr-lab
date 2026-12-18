@@ -3,7 +3,8 @@
     "id": "crispr",
     "term": {
       "en": "CRISPR",
-      "ru": "CRISPR"
+      "ru": "CRISPR",
+      "kk": "CRISPR"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -12,7 +13,8 @@
     ],
     "definition": {
       "en": "Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) consist of short, conserved DNA repeat sequences separated by similarly sized variable segments called spacers.",
-      "ru": "Локусы CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) представляют собой короткие консервативные палиндромные повторы, разделённые сопоставимыми по длине вариабельными участками — спейсерами."
+      "ru": "Локусы CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) представляют собой короткие консервативные палиндромные повторы, разделённые сопоставимыми по длине вариабельными участками — спейсерами.",
+      "kk": "CRISPR локустары (Clustered Regularly Interspaced Short Palindromic Repeats) ұзындығы шамалас вариабельді учаскелермен — спейсерлермен бөлінген қысқа консервативті палиндромдық қайталаулар болып табылады."
     },
     "citations": {
       "en": [
@@ -22,6 +24,12 @@
         }
       ],
       "ru": [
+        {
+          "id": "mojica2005",
+          "doi": "10.1007/s00239-004-0046-3"
+        }
+      ],
+      "kk": [
         {
           "id": "mojica2005",
           "doi": "10.1007/s00239-004-0046-3"
@@ -33,7 +41,8 @@
     "id": "spacer",
     "term": {
       "en": "Spacer",
-      "ru": "Спейсер"
+      "ru": "Спейсер",
+      "kk": "Спейсер"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -43,7 +52,8 @@
     ],
     "definition": {
       "en": "Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) consist of short, conserved DNA repeat sequences separated by similarly sized variable segments called spacers.",
-      "ru": "Локусы CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) представляют собой короткие консервативные палиндромные повторы, разделённые сопоставимыми по длине вариабельными участками — спейсерами."
+      "ru": "Локусы CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) представляют собой короткие консервативные палиндромные повторы, разделённые сопоставимыми по длине вариабельными участками — спейсерами.",
+      "kk": "CRISPR локустары (Clustered Regularly Interspaced Short Palindromic Repeats) ұзындығы шамалас вариабельді учаскелермен — спейсерлермен бөлінген қысқа консервативті палиндромдық қайталаулар болып табылады."
     },
     "citations": {
       "en": [
@@ -53,6 +63,12 @@
         }
       ],
       "ru": [
+        {
+          "id": "mojica2005",
+          "doi": "10.1007/s00239-004-0046-3"
+        }
+      ],
+      "kk": [
         {
           "id": "mojica2005",
           "doi": "10.1007/s00239-004-0046-3"
@@ -64,7 +80,8 @@
     "id": "protospacer",
     "term": {
       "en": "Protospacer",
-      "ru": "Протоспейсер"
+      "ru": "Протоспейсер",
+      "kk": "Протоспейсер"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -73,7 +90,8 @@
     ],
     "definition": {
       "en": "During adaptation, specialized Cas proteins—most commonly the conserved Cas1–Cas2 complex—excise short DNA fragments (protospacers) from invading phages or plasmids and integrate them as new spacers at the leader end of the chromosomal CRISPR array.",
-      "ru": "На стадии адаптации специализированные белки Cas — чаще всего консервативный комплекс Cas1–Cas2 — вырезают короткие фрагменты чужеродной ДНК (протоспейсеры) из фагов или плазмид и встраивают их в виде новых спейсеров у лидерного конца хромосомной кассеты CRISPR."
+      "ru": "На стадии адаптации специализированные белки Cas — чаще всего консервативный комплекс Cas1–Cas2 — вырезают короткие фрагменты чужеродной ДНК (протоспейсеры) из фагов или плазмид и встраивают их в виде новых спейсеров у лидерного конца хромосомной кассеты CRISPR.",
+      "kk": "Бейімделу сатысында арнайы Cas ақуыздары — көбінесе консервативті Cas1–Cas2 кешені — фагтардан немесе плазмидалардан бөгде ДНҚ-ның қысқа фрагменттерін (протоспейсерлерді) кесіп алып, оларды хромосомалық CRISPR кассетасының лидерлік ұшына жаңа спейсерлер ретінде енгізеді."
     },
     "citations": {
       "en": [
@@ -87,6 +105,12 @@
           "id": "makarova2019",
           "doi": "10.1038/s41579-019-0299-x"
         }
+      ],
+      "kk": [
+        {
+          "id": "makarova2019",
+          "doi": "10.1038/s41579-019-0299-x"
+        }
       ]
     }
   },
@@ -94,7 +118,8 @@
     "id": "pam",
     "term": {
       "en": "PAM (protospacer adjacent motif)",
-      "ru": "PAM (мотив, прилегающий к протоспейсеру)"
+      "ru": "PAM (мотив, прилегающий к протоспейсеру)",
+      "kk": "PAM (протоспейсерге іргелес мотив)"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -104,7 +129,8 @@
     ],
     "definition": {
       "en": "Crucially, selection of protospacers in DNA-targeting systems depends on a short flanking motif known as the protospacer adjacent motif (PAM), which is absent from the host's own CRISPR repeat array and therefore prevents lethal self-targeting.",
-      "ru": "В ДНК-нацеленных системах отбор протоспейсеров зависит от короткого фланкирующего мотива PAM (protospacer adjacent motif): поскольку в самой кассете CRISPR хозяина мотив PAM отсутствует, система избегает аутоиммунного разрезания собственной хромосомы."
+      "ru": "В ДНК-нацеленных системах отбор протоспейсеров зависит от короткого фланкирующего мотива PAM (protospacer adjacent motif): поскольку в самой кассете CRISPR хозяина мотив PAM отсутствует, система избегает аутоиммунного разрезания собственной хромосомы.",
+      "kk": "ДНҚ-ға бағытталған жүйелерде протоспейсерлерді іріктеу қысқа фланктаушы PAM мотивіне (protospacer adjacent motif) байланысты: иесінің CRISPR кассетасының өзінде PAM мотиві болмағандықтан, жүйе өз хромосомасын аутоиммундық кесуден сақтанады."
     },
     "citations": {
       "en": [
@@ -118,6 +144,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "makarova2019",
+          "doi": "10.1038/s41579-019-0299-x"
+        },
+        {
+          "id": "jinek2012",
+          "doi": "10.1126/science.1225829"
+        }
+      ],
+      "kk": [
         {
           "id": "makarova2019",
           "doi": "10.1038/s41579-019-0299-x"
@@ -133,7 +169,8 @@
     "id": "crrna",
     "term": {
       "en": "crRNA (CRISPR RNA)",
-      "ru": "crRNA (CRISPR-РНК)"
+      "ru": "crRNA (CRISPR-РНК)",
+      "kk": "crRNA (CRISPR-РНҚ)"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -143,7 +180,8 @@
     ],
     "definition": {
       "en": "During expression, the CRISPR array is transcribed into a long precursor CRISPR RNA (pre-crRNA), which is subsequently processed into mature, individual CRISPR RNAs (crRNAs), each carrying a single spacer sequence flanked by repeat-derived segments.",
-      "ru": "На стадии экспрессии кассета CRISPR транскрибируется в длинный предшественник (pre-crRNA), который затем процессируется в зрелые короткие направляющие РНК (crRNA), каждая из которых несёт один спейсер и фрагмент повтора."
+      "ru": "На стадии экспрессии кассета CRISPR транскрибируется в длинный предшественник (pre-crRNA), который затем процессируется в зрелые короткие направляющие РНК (crRNA), каждая из которых несёт один спейсер и фрагмент повтора.",
+      "kk": "Экспрессия сатысында CRISPR кассетасы ұзын прекурсорға (pre-crRNA) транскрипцияланады, ол кейін жетілген қысқа бағыттаушы РНҚ-ларға (crRNA) өңделеді, олардың әрқайсысы бір спейсер мен қайталаудың бір бөлігін алып жүреді."
     },
     "citations": {
       "en": [
@@ -157,6 +195,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "brouns2008",
+          "doi": "10.1126/science.1159689"
+        },
+        {
+          "id": "deltcheva2011",
+          "doi": "10.1038/nature09886"
+        }
+      ],
+      "kk": [
         {
           "id": "brouns2008",
           "doi": "10.1126/science.1159689"
@@ -172,7 +220,8 @@
     "id": "tracrrna",
     "term": {
       "en": "tracrRNA",
-      "ru": "tracrRNA"
+      "ru": "tracrRNA",
+      "kk": "tracrRNA"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -181,7 +230,8 @@
     ],
     "definition": {
       "en": "In Type II systems, however, processing follows a distinct mechanism discovered by Deltcheva and colleagues in Streptococcus pyogenes: a trans-encoded small RNA called tracrRNA base-pairs with the repeat region of pre-crRNA, forming a duplex that is cleaved by the host endoribonuclease RNase III in the presence of Cas9.",
-      "ru": "В системах типа II процессинг идёт иначе, что было открыто Дельтчевой с соавторами у Streptococcus pyogenes: транс-кодируемая малая РНК tracrRNA комплементарно связывается с областью повтора в pre-crRNA, образуя дуплекс, который расщепляется хозяйской эндорибонуклеазой RNase III в присутствии белка Cas9."
+      "ru": "В системах типа II процессинг идёт иначе, что было открыто Дельтчевой с соавторами у Streptococcus pyogenes: транс-кодируемая малая РНК tracrRNA комплементарно связывается с областью повтора в pre-crRNA, образуя дуплекс, который расщепляется хозяйской эндорибонуклеазой RNase III в присутствии белка Cas9.",
+      "kk": "II типті жүйелерде өңдеу басқаша жүреді, мұны Дельтчева және әріптестері Streptococcus pyogenes-те ашқан: транс-кодталатын кіші РНҚ tracrRNA pre-crRNA-дағы қайталау аймағымен комплементар байланысып, дуплекс түзеді, ол Cas9 ақуызы қатысқанда иесінің RNase III эндорибонуклеазасымен ыдыратылады."
     },
     "citations": {
       "en": [
@@ -191,6 +241,12 @@
         }
       ],
       "ru": [
+        {
+          "id": "deltcheva2011",
+          "doi": "10.1038/nature09886"
+        }
+      ],
+      "kk": [
         {
           "id": "deltcheva2011",
           "doi": "10.1038/nature09886"
@@ -202,7 +258,8 @@
     "id": "sgrna",
     "term": {
       "en": "sgRNA (single-guide RNA)",
-      "ru": "sgRNA (единая направляющая РНК)"
+      "ru": "sgRNA (единая направляющая РНК)",
+      "kk": "sgRNA (біртұтас бағыттаушы РНҚ)"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -212,7 +269,8 @@
     ],
     "definition": {
       "en": "In 2012, Jinek and colleagues demonstrated that purified SpCas9 guided by its native dual-RNA complex (crRNA plus tracrRNA) cleaves double-stranded DNA site-specifically in vitro, and crucially engineered a chimeric single-guide RNA (sgRNA) linking the 3' end of crRNA to the 5' end of tracrRNA.",
-      "ru": "В 2012 году Йинек и соавторы показали, что очищенный SpCas9 в комплексе с нативной парой crRNA и tracrRNA сайт-специфично разрезает двуцепочечную ДНК in vitro, и сконструировали химерную единую направляющую РНК (sgRNA), соединив 3'-конец crRNA с 5'-концом tracrRNA."
+      "ru": "В 2012 году Йинек и соавторы показали, что очищенный SpCas9 в комплексе с нативной парой crRNA и tracrRNA сайт-специфично разрезает двуцепочечную ДНК in vitro, и сконструировали химерную единую направляющую РНК (sgRNA), соединив 3'-конец crRNA с 5'-концом tracrRNA.",
+      "kk": "2012 жылы Йинек және әріптестері нативті crRNA мен tracrRNA жұбымен кешендегі тазартылған SpCas9 in vitro қос тізбекті ДНҚ-ны сайтқа тән кесетінін көрсетіп, crRNA-ның 3'-ұшын tracrRNA-ның 5'-ұшымен қосып, химералық біртұтас бағыттаушы РНҚ (sgRNA) құрастырды."
     },
     "citations": {
       "en": [
@@ -226,6 +284,12 @@
           "id": "jinek2012",
           "doi": "10.1126/science.1225829"
         }
+      ],
+      "kk": [
+        {
+          "id": "jinek2012",
+          "doi": "10.1126/science.1225829"
+        }
       ]
     }
   },
@@ -233,7 +297,8 @@
     "id": "guide-rna",
     "term": {
       "en": "Guide RNA",
-      "ru": "Направляющая РНК"
+      "ru": "Направляющая РНК",
+      "kk": "Бағыттаушы РНҚ"
     },
     "source": "theory/02-cas9-mechanics",
     "seeAlso": [
@@ -242,7 +307,8 @@
     ],
     "definition": {
       "en": "The REC lobe (subdivided into REC1, REC2, and REC3 domains) has no known structural homology to other proteins and serves as the primary scaffold that recognizes the guide RNA–target DNA heteroduplex.",
-      "ru": "Рентгеноструктурный анализ высокого разрешения и криоэлектронная микроскопия детально раскрыли, как Streptococcus pyogenes Cas9 (SpCas9) — многодоменная эндонуклеаза длиной 1368 аминокислот — координирует связывание направляющей РНК, расплетание ДНК и согласованное разрезание обеих цепей."
+      "ru": "Рентгеноструктурный анализ высокого разрешения и криоэлектронная микроскопия детально раскрыли, как Streptococcus pyogenes Cas9 (SpCas9) — многодоменная эндонуклеаза длиной 1368 аминокислот — координирует связывание направляющей РНК, расплетание ДНК и согласованное разрезание обеих цепей.",
+      "kk": "Жоғары ажыратымдылықты рентгенқұрылымдық талдау мен криоэлектрондық микроскопия Streptococcus pyogenes Cas9 (SpCas9) — 1368 амин қышқылынан тұратын көпдоменді эндонуклеаза — бағыттаушы РНҚ-ның байланысуын, ДНҚ-ның тарқатылуын және екі тізбектің келісілген кесілуін қалай үйлестіретінін егжей-тегжейлі ашты."
     },
     "citations": {
       "en": [
@@ -256,6 +322,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "nishimasu2014",
+          "doi": "10.1016/j.cell.2014.02.001"
+        },
+        {
+          "id": "jinek2014",
+          "doi": "10.1126/science.1247997"
+        }
+      ],
+      "kk": [
         {
           "id": "nishimasu2014",
           "doi": "10.1016/j.cell.2014.02.001"
@@ -271,7 +347,8 @@
     "id": "cas9",
     "term": {
       "en": "Cas9",
-      "ru": "Cas9"
+      "ru": "Cas9",
+      "kk": "Cas9"
     },
     "source": "theory/02-cas9-mechanics",
     "seeAlso": [
@@ -281,7 +358,8 @@
     ],
     "definition": {
       "en": "High-resolution X-ray crystallography and cryo-electron microscopy have illuminated how Streptococcus pyogenes Cas9 (SpCas9)—a 1,368-amino-acid multidomain endonuclease—coordinates RNA binding, DNA unwinding, and concerted strand cleavage.",
-      "ru": "Рентгеноструктурный анализ высокого разрешения и криоэлектронная микроскопия детально раскрыли, как Streptococcus pyogenes Cas9 (SpCas9) — многодоменная эндонуклеаза длиной 1368 аминокислот — координирует связывание направляющей РНК, расплетание ДНК и согласованное разрезание обеих цепей."
+      "ru": "Рентгеноструктурный анализ высокого разрешения и криоэлектронная микроскопия детально раскрыли, как Streptococcus pyogenes Cas9 (SpCas9) — многодоменная эндонуклеаза длиной 1368 аминокислот — координирует связывание направляющей РНК, расплетание ДНК и согласованное разрезание обеих цепей.",
+      "kk": "Жоғары ажыратымдылықты рентгенқұрылымдық талдау мен криоэлектрондық микроскопия Streptococcus pyogenes Cas9 (SpCas9) — 1368 амин қышқылынан тұратын көпдоменді эндонуклеаза — бағыттаушы РНҚ-ның байланысуын, ДНҚ-ның тарқатылуын және екі тізбектің келісілген кесілуін қалай үйлестіретінін егжей-тегжейлі ашты."
     },
     "citations": {
       "en": [
@@ -295,6 +373,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "nishimasu2014",
+          "doi": "10.1016/j.cell.2014.02.001"
+        },
+        {
+          "id": "jinek2014",
+          "doi": "10.1126/science.1247997"
+        }
+      ],
+      "kk": [
         {
           "id": "nishimasu2014",
           "doi": "10.1016/j.cell.2014.02.001"
@@ -310,7 +398,8 @@
     "id": "cas12a",
     "term": {
       "en": "Cas12a (Cpf1)",
-      "ru": "Cas12a (Cpf1)"
+      "ru": "Cas12a (Cpf1)",
+      "kk": "Cas12a (Cpf1)"
     },
     "source": "theory/01-origins",
     "seeAlso": [
@@ -320,7 +409,8 @@
     ],
     "definition": {
       "en": "Type V systems feature Cas12 effectors (originally characterized as Cpf1/Cas12a), which recognize T-rich PAMs, require only a single crRNA without tracrRNA, and generate staggered double-strand breaks.",
-      "ru": "Системы типа V представлены эффекторами Cas12 (первоначально описанными как Cpf1/Cas12a), которые используют богатые тимином мотивы PAM, обходятся одной crRNA без tracrRNA и создают липкие концы при двуцепочечном разрыве."
+      "ru": "Системы типа V представлены эффекторами Cas12 (первоначально описанными как Cpf1/Cas12a), которые используют богатые тимином мотивы PAM, обходятся одной crRNA без tracrRNA и создают липкие концы при двуцепочечном разрыве.",
+      "kk": "V типті жүйелер Cas12 эффекторларымен (бастапқыда Cpf1/Cas12a ретінде сипатталған) ұсынылған, олар тиминге бай PAM мотивтерін пайдаланады, tracrRNA-сыз бір crRNA-мен жұмыс істейді және қос тізбекті үзіліс кезінде жабысқақ ұштар түзеді."
     },
     "citations": {
       "en": [
@@ -342,6 +432,16 @@
           "id": "zetsche2015",
           "doi": "10.1016/j.cell.2015.09.038"
         }
+      ],
+      "kk": [
+        {
+          "id": "makarova2019",
+          "doi": "10.1038/s41579-019-0299-x"
+        },
+        {
+          "id": "zetsche2015",
+          "doi": "10.1016/j.cell.2015.09.038"
+        }
       ]
     }
   },
@@ -349,7 +449,8 @@
     "id": "seed",
     "term": {
       "en": "Seed region",
-      "ru": "Seed-регион"
+      "ru": "Seed-регион",
+      "kk": "Seed-аймақ"
     },
     "source": "theory/02-cas9-mechanics",
     "seeAlso": [
@@ -358,7 +459,8 @@
     ],
     "definition": {
       "en": "Crucially, RNA loading pre-orders the 8-to-12-nucleotide seed region at the 3' end of the 20-nucleotide spacer (immediately adjacent to the PAM-interacting site) into an A-form helical geometry ready for rapid base pairing with target DNA.",
-      "ru": "Ключевым следствием загрузки РНК является предварительное упорядочивание 8–12-нуклеотидного seed-региона у 3'-конца 20-нуклеотидного спейсера (непосредственно прилегающего к сайту PAM) в A-форму спирали, готовую к быстрому спариванию с целевой цепью ДНК."
+      "ru": "Ключевым следствием загрузки РНК является предварительное упорядочивание 8–12-нуклеотидного seed-региона у 3'-конца 20-нуклеотидного спейсера (непосредственно прилегающего к сайту PAM) в A-форму спирали, готовую к быстрому спариванию с целевой цепью ДНК.",
+      "kk": "РНҚ жүктелуінің негізгі салдары — 20 нуклеотидті спейсердің 3'-ұшындағы (PAM сайтына тікелей іргелес) 8–12 нуклеотидті seed-аймақтың ДНҚ-ның нысана-тізбегімен жылдам жұптасуға дайын спиральдың A-пішініне алдын ала реттелуі."
     },
     "citations": {
       "en": [
@@ -376,6 +478,20 @@
         }
       ],
       "ru": [
+        {
+          "id": "nishimasu2014",
+          "doi": "10.1016/j.cell.2014.02.001"
+        },
+        {
+          "id": "jinek2014",
+          "doi": "10.1126/science.1247997"
+        },
+        {
+          "id": "sternberg2014",
+          "doi": "10.1038/nature13011"
+        }
+      ],
+      "kk": [
         {
           "id": "nishimasu2014",
           "doi": "10.1016/j.cell.2014.02.001"
@@ -395,7 +511,8 @@
     "id": "r-loop",
     "term": {
       "en": "R-loop",
-      "ru": "R-петля"
+      "ru": "R-петля",
+      "kk": "R-ілмек"
     },
     "source": "theory/02-cas9-mechanics",
     "seeAlso": [
@@ -404,7 +521,8 @@
     ],
     "definition": {
       "en": "As the guide RNA hybridizes with the complementary target DNA strand, the non-target DNA strand is displaced into a single-stranded loop, forming a triple-stranded structure known as an R-loop.",
-      "ru": "По мере гибридизации направляющей РНК с комплементарной цепью ДНК нецелевая цепь вытесняется в одноцепочечную петлю, формируя трёхцепочечную структуру — R-петлю."
+      "ru": "По мере гибридизации направляющей РНК с комплементарной цепью ДНК нецелевая цепь вытесняется в одноцепочечную петлю, формируя трёхцепочечную структуру — R-петлю.",
+      "kk": "Бағыттаушы РНҚ ДНҚ-ның комплементар тізбегімен гибридтенген сайын нысана емес тізбек бір тізбекті ілмекке ығыстырылып, үш тізбекті құрылым — R-ілмек түзіледі."
     },
     "citations": {
       "en": [
@@ -422,6 +540,20 @@
         }
       ],
       "ru": [
+        {
+          "id": "nishimasu2014",
+          "doi": "10.1016/j.cell.2014.02.001"
+        },
+        {
+          "id": "sternberg2014",
+          "doi": "10.1038/nature13011"
+        },
+        {
+          "id": "sternberg2015",
+          "doi": "10.1038/nature15544"
+        }
+      ],
+      "kk": [
         {
           "id": "nishimasu2014",
           "doi": "10.1016/j.cell.2014.02.001"
@@ -441,7 +573,8 @@
     "id": "nickase",
     "term": {
       "en": "Nickase",
-      "ru": "Никаза"
+      "ru": "Никаза",
+      "kk": "Никаза"
     },
     "source": "theory/02-cas9-mechanics",
     "seeAlso": [
@@ -451,7 +584,8 @@
     ],
     "definition": {
       "en": "Even when the HNH active site is catalytically inactivated by point mutation (as in an HNH-dead nickase), its physical docking is still necessary to trigger RuvC activation; conversely, preventing HNH docking stalls cleavage by both domains.",
-      "ru": "Даже если каталитический центр HNH инактивирован точечной мутацией (как у HNH-никазы), само физическое перемещение этого домена остаётся необходимым для активации RuvC; блокирование стыковки HNH останавливает разрезание обеих цепей."
+      "ru": "Даже если каталитический центр HNH инактивирован точечной мутацией (как у HNH-никазы), само физическое перемещение этого домена остаётся необходимым для активации RuvC; блокирование стыковки HNH останавливает разрезание обеих цепей.",
+      "kk": "HNH-тың каталитикалық орталығы нүктелік мутациямен белсенсіздендірілсе де (HNH-никазадағыдай), бұл доменнің физикалық орын ауыстыруы RuvC-ті белсендіру үшін қажет болып қала береді; HNH-тың түйісуін бөгеу екі тізбектің кесілуін тоқтатады."
     },
     "citations": {
       "en": [
@@ -461,6 +595,12 @@
         }
       ],
       "ru": [
+        {
+          "id": "sternberg2015",
+          "doi": "10.1038/nature15544"
+        }
+      ],
+      "kk": [
         {
           "id": "sternberg2015",
           "doi": "10.1038/nature15544"
@@ -472,7 +612,8 @@
     "id": "dsb",
     "term": {
       "en": "Double-strand break (DSB)",
-      "ru": "Двухцепочечный разрыв (DSB)"
+      "ru": "Двухцепочечный разрыв (DSB)",
+      "kk": "Қос тізбекті үзіліс (DSB)"
     },
     "source": "theory/03-dsb-repair",
     "seeAlso": [
@@ -482,7 +623,8 @@
     ],
     "definition": {
       "en": "In standard nuclease-mediated editing, Cas9 performs only one biochemical act: generating a targeted double-strand break (DSB).",
-      "ru": "При классическом редактировании нуклеазой Cas9 совершает лишь одно биохимическое действие — вносит направленный двуцепочечный разрыв ДНК (DSB)."
+      "ru": "При классическом редактировании нуклеазой Cas9 совершает лишь одно биохимическое действие — вносит направленный двуцепочечный разрыв ДНК (DSB).",
+      "kk": "Классикалық редакциялауда Cas9 нуклеазасы тек бір биохимиялық әрекет жасайды — ДНҚ-ның бағытталған қос тізбекті үзілісін (DSB) енгізеді."
     },
     "citations": {
       "en": [
@@ -496,6 +638,12 @@
           "id": "scully2019",
           "doi": "10.1038/s41580-019-0152-0"
         }
+      ],
+      "kk": [
+        {
+          "id": "scully2019",
+          "doi": "10.1038/s41580-019-0152-0"
+        }
       ]
     }
   },
@@ -503,7 +651,8 @@
     "id": "nhej",
     "term": {
       "en": "NHEJ (non-homologous end joining)",
-      "ru": "NHEJ (негомологичное соединение концов)"
+      "ru": "NHEJ (негомологичное соединение концов)",
+      "kk": "NHEJ (ұштарды гомологиясыз қосу)"
     },
     "source": "theory/03-dsb-repair",
     "seeAlso": [
@@ -513,7 +662,8 @@
     ],
     "definition": {
       "en": "In somatic mammalian cells, four principal pathways compete to resolve a Cas9-induced DSB: classical non-homologous end joining (c-NHEJ), microhomology-mediated end joining (MMEJ, also termed alternative end joining or theta-mediated end joining), homology-directed repair (HDR / homologous recombination), and single-strand annealing (SSA).",
-      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA)."
+      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA).",
+      "kk": "Сүтқоректілердің соматикалық жасушаларында Cas9 енгізген үзілісті жою үшін төрт негізгі жол бәсекелеседі: ұштарды классикалық гомологиясыз қосу (c-NHEJ), микрогомологиялар бойынша ұштарды қосу (MMEJ, немесе ұштарды балама қосу), гомологиялық репарация (HDR) және бір тізбекті күйдіру (SSA)."
     },
     "citations": {
       "en": [
@@ -527,6 +677,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "scully2019",
+          "doi": "10.1038/s41580-019-0152-0"
+        },
+        {
+          "id": "chapman2012",
+          "doi": "10.1016/j.molcel.2012.07.029"
+        }
+      ],
+      "kk": [
         {
           "id": "scully2019",
           "doi": "10.1038/s41580-019-0152-0"
@@ -542,7 +702,8 @@
     "id": "mmej",
     "term": {
       "en": "MMEJ (microhomology-mediated end joining)",
-      "ru": "MMEJ (соединение концов по микрогомологиям)"
+      "ru": "MMEJ (соединение концов по микрогомологиям)",
+      "kk": "MMEJ (микрогомологиялар бойынша ұштарды қосу)"
     },
     "source": "theory/03-dsb-repair",
     "seeAlso": [
@@ -552,7 +713,8 @@
     ],
     "definition": {
       "en": "In somatic mammalian cells, four principal pathways compete to resolve a Cas9-induced DSB: classical non-homologous end joining (c-NHEJ), microhomology-mediated end joining (MMEJ, also termed alternative end joining or theta-mediated end joining), homology-directed repair (HDR / homologous recombination), and single-strand annealing (SSA).",
-      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA)."
+      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA).",
+      "kk": "Сүтқоректілердің соматикалық жасушаларында Cas9 енгізген үзілісті жою үшін төрт негізгі жол бәсекелеседі: ұштарды классикалық гомологиясыз қосу (c-NHEJ), микрогомологиялар бойынша ұштарды қосу (MMEJ, немесе ұштарды балама қосу), гомологиялық репарация (HDR) және бір тізбекті күйдіру (SSA)."
     },
     "citations": {
       "en": [
@@ -566,6 +728,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "scully2019",
+          "doi": "10.1038/s41580-019-0152-0"
+        },
+        {
+          "id": "chapman2012",
+          "doi": "10.1016/j.molcel.2012.07.029"
+        }
+      ],
+      "kk": [
         {
           "id": "scully2019",
           "doi": "10.1038/s41580-019-0152-0"
@@ -581,7 +753,8 @@
     "id": "hdr",
     "term": {
       "en": "HDR (homology-directed repair)",
-      "ru": "HDR (гомологичная репарация)"
+      "ru": "HDR (гомологичная репарация)",
+      "kk": "HDR (гомологиялық репарация)"
     },
     "source": "theory/03-dsb-repair",
     "seeAlso": [
@@ -590,7 +763,8 @@
     ],
     "definition": {
       "en": "In somatic mammalian cells, four principal pathways compete to resolve a Cas9-induced DSB: classical non-homologous end joining (c-NHEJ), microhomology-mediated end joining (MMEJ, also termed alternative end joining or theta-mediated end joining), homology-directed repair (HDR / homologous recombination), and single-strand annealing (SSA).",
-      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA)."
+      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA).",
+      "kk": "Сүтқоректілердің соматикалық жасушаларында Cas9 енгізген үзілісті жою үшін төрт негізгі жол бәсекелеседі: ұштарды классикалық гомологиясыз қосу (c-NHEJ), микрогомологиялар бойынша ұштарды қосу (MMEJ, немесе ұштарды балама қосу), гомологиялық репарация (HDR) және бір тізбекті күйдіру (SSA)."
     },
     "citations": {
       "en": [
@@ -604,6 +778,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "scully2019",
+          "doi": "10.1038/s41580-019-0152-0"
+        },
+        {
+          "id": "chapman2012",
+          "doi": "10.1016/j.molcel.2012.07.029"
+        }
+      ],
+      "kk": [
         {
           "id": "scully2019",
           "doi": "10.1038/s41580-019-0152-0"
@@ -619,7 +803,8 @@
     "id": "ssa",
     "term": {
       "en": "SSA (single-strand annealing)",
-      "ru": "SSA (одноцепочечный отжиг)"
+      "ru": "SSA (одноцепочечный отжиг)",
+      "kk": "SSA (бір тізбекті күйдіру)"
     },
     "source": "theory/03-dsb-repair",
     "seeAlso": [
@@ -628,7 +813,8 @@
     ],
     "definition": {
       "en": "In somatic mammalian cells, four principal pathways compete to resolve a Cas9-induced DSB: classical non-homologous end joining (c-NHEJ), microhomology-mediated end joining (MMEJ, also termed alternative end joining or theta-mediated end joining), homology-directed repair (HDR / homologous recombination), and single-strand annealing (SSA).",
-      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA)."
+      "ru": "В соматических клетках млекопитающих за устранение разрыва, внесённого Cas9, конкурируют четыре основных пути: классическое негомологичное соединение концов (c-NHEJ), соединение концов по микрогомологиям (MMEJ, или альтернативное соединение концов), гомологичная репарация (HDR) и одноцепочечный отжиг (SSA).",
+      "kk": "Сүтқоректілердің соматикалық жасушаларында Cas9 енгізген үзілісті жою үшін төрт негізгі жол бәсекелеседі: ұштарды классикалық гомологиясыз қосу (c-NHEJ), микрогомологиялар бойынша ұштарды қосу (MMEJ, немесе ұштарды балама қосу), гомологиялық репарация (HDR) және бір тізбекті күйдіру (SSA)."
     },
     "citations": {
       "en": [
@@ -650,6 +836,16 @@
           "id": "chapman2012",
           "doi": "10.1016/j.molcel.2012.07.029"
         }
+      ],
+      "kk": [
+        {
+          "id": "scully2019",
+          "doi": "10.1038/s41580-019-0152-0"
+        },
+        {
+          "id": "chapman2012",
+          "doi": "10.1016/j.molcel.2012.07.029"
+        }
       ]
     }
   },
@@ -657,7 +853,8 @@
     "id": "indel",
     "term": {
       "en": "Indel",
-      "ru": "Индел"
+      "ru": "Индел",
+      "kk": "Индел"
     },
     "source": "theory/03-dsb-repair",
     "seeAlso": [
@@ -666,7 +863,8 @@
     ],
     "definition": {
       "en": "Every resulting sequence change—whether a small insertion or deletion (indel), a precise templated substitution, or an unintended megabase-scale rearrangement—is synthesized by the host cell's endogenous DNA damage response (DDR) and DSB repair pathways.",
-      "ru": "Любое итоговое изменение последовательности — будь то небольшая вставка или делеция (индел), точечная замена по матрице или нежелательная хромосомная перестройка — синтезируется эндогенными системами ответа на повреждение ДНК (DDR) и репарации самой клетки."
+      "ru": "Любое итоговое изменение последовательности — будь то небольшая вставка или делеция (индел), точечная замена по матрице или нежелательная хромосомная перестройка — синтезируется эндогенными системами ответа на повреждение ДНК (DDR) и репарации самой клетки.",
+      "kk": "Тізбектің кез келген түпкілікті өзгерісі — шағын инсерция немесе делеция (индел), матрица бойынша нүктелік алмасу немесе қажетсіз хромосомалық қайта құрылым болсын — жасушаның өзінің ДНҚ зақымдануына жауап беру (DDR) және репарация жүйелерімен синтезделеді."
     },
     "citations": {
       "en": [
@@ -684,6 +882,20 @@
         }
       ],
       "ru": [
+        {
+          "id": "scully2019",
+          "doi": "10.1038/s41580-019-0152-0"
+        },
+        {
+          "id": "chapman2012",
+          "doi": "10.1016/j.molcel.2012.07.029"
+        },
+        {
+          "id": "kosicki2018",
+          "doi": "10.1038/nbt.4192"
+        }
+      ],
+      "kk": [
         {
           "id": "scully2019",
           "doi": "10.1038/s41580-019-0152-0"
@@ -703,7 +915,8 @@
     "id": "off-target",
     "term": {
       "en": "Off-target effect",
-      "ru": "Нецелевой эффект (off-target)"
+      "ru": "Нецелевой эффект (off-target)",
+      "kk": "Нысанадан тыс әсер (off-target)"
     },
     "source": "theory/04-specificity-off-target",
     "seeAlso": [
@@ -712,7 +925,8 @@
     ],
     "definition": {
       "en": "Landmark early studies by Fu and colleagues and Hsu and colleagues demonstrated that SpCas9 can tolerate multiple mismatches—typically up to three to five—between the sgRNA spacer and genomic DNA, as well as small DNA or RNA bulges, leading to off-target cleavage at unintended loci across human cells.",
-      "ru": "Ранние ключевые работы Фу с соавторами и Сюй с соавторами показали, что SpCas9 способен допускать несколько несовпадений (обычно до 3–5 мисматчей) между спейсером sgRNA и геномной ДНК, а также небольшие выпетливания (bulges) ДНК или РНК, что приводит к нецелевому разрезанию (off-target) в посторонних локусах клеток человека."
+      "ru": "Ранние ключевые работы Фу с соавторами и Сюй с соавторами показали, что SpCas9 способен допускать несколько несовпадений (обычно до 3–5 мисматчей) между спейсером sgRNA и геномной ДНК, а также небольшие выпетливания (bulges) ДНК или РНК, что приводит к нецелевому разрезанию (off-target) в посторонних локусах клеток человека.",
+      "kk": "Фу және әріптестері мен Сюй және әріптестерінің алғашқы негізгі жұмыстары SpCas9 sgRNA спейсері мен геномдық ДНҚ арасында бірнеше сәйкессіздікке (әдетте 3–5 мисматчқа дейін), сондай-ақ ДНҚ немесе РНҚ-ның шағын томпайуларына (bulges) жол бере алатынын көрсетті, бұл адам жасушаларының бөгде локустарында нысанадан тыс кесуге (off-target) әкеледі."
     },
     "citations": {
       "en": [
@@ -734,6 +948,16 @@
           "id": "hsu2013",
           "doi": "10.1038/nbt.2647"
         }
+      ],
+      "kk": [
+        {
+          "id": "fu2013",
+          "doi": "10.1038/nbt.2623"
+        },
+        {
+          "id": "hsu2013",
+          "doi": "10.1038/nbt.2647"
+        }
       ]
     }
   },
@@ -741,7 +965,8 @@
     "id": "base-editing",
     "term": {
       "en": "Base editing",
-      "ru": "Редактирование оснований (base editing)"
+      "ru": "Редактирование оснований (base editing)",
+      "kk": "Негіздерді редакциялау (base editing)"
     },
     "source": "theory/05-beyond-the-cut",
     "seeAlso": [
@@ -751,7 +976,8 @@
     ],
     "definition": {
       "en": "By fusing enzymatic effectors to dCas9 or nCas9, researchers created four major classes of DSB-free tools: base editors, prime editors, transcriptional regulators (CRISPRi/CRISPRa), and epigenetic editors.",
-      "ru": "Сшивая с dCas9 или nCas9 различные эффекторные домены, учёные создали четыре крупных класса инструментов без внесения DSB: редакторы оснований, прайм-редакторы, транскрипционные регуляторы (CRISPRi/CRISPRa) и эпигенетические редакторы."
+      "ru": "Сшивая с dCas9 или nCas9 различные эффекторные домены, учёные создали четыре крупных класса инструментов без внесения DSB: редакторы оснований, прайм-редакторы, транскрипционные регуляторы (CRISPRi/CRISPRa) и эпигенетические редакторы.",
+      "kk": "dCas9 немесе nCas9-ға әртүрлі эффекторлық домендерді біріктіре отырып, ғалымдар DSB енгізбейтін құралдардың төрт ірі класын жасады: негіз редакторлары, прайм-редакторлар, транскрипциялық реттегіштер (CRISPRi/CRISPRa) және эпигенетикалық редакторлар."
     },
     "citations": {
       "en": [
@@ -777,6 +1003,28 @@
         }
       ],
       "ru": [
+        {
+          "id": "komor2016",
+          "doi": "10.1038/nature17946"
+        },
+        {
+          "id": "gaudelli2017",
+          "doi": "10.1038/nature24644"
+        },
+        {
+          "id": "anzalone2019",
+          "doi": "10.1038/s41586-019-1711-4"
+        },
+        {
+          "id": "qi2013",
+          "doi": "10.1016/j.cell.2013.02.022"
+        },
+        {
+          "id": "nunez2021",
+          "doi": "10.1016/j.cell.2021.03.025"
+        }
+      ],
+      "kk": [
         {
           "id": "komor2016",
           "doi": "10.1038/nature17946"
@@ -804,7 +1052,8 @@
     "id": "prime-editing",
     "term": {
       "en": "Prime editing",
-      "ru": "Прайм-редактирование (prime editing)"
+      "ru": "Прайм-редактирование (prime editing)",
+      "kk": "Прайм-редакциялау (prime editing)"
     },
     "source": "theory/05-beyond-the-cut",
     "seeAlso": [
@@ -813,7 +1062,8 @@
     ],
     "definition": {
       "en": "By fusing enzymatic effectors to dCas9 or nCas9, researchers created four major classes of DSB-free tools: base editors, prime editors, transcriptional regulators (CRISPRi/CRISPRa), and epigenetic editors.",
-      "ru": "Сшивая с dCas9 или nCas9 различные эффекторные домены, учёные создали четыре крупных класса инструментов без внесения DSB: редакторы оснований, прайм-редакторы, транскрипционные регуляторы (CRISPRi/CRISPRa) и эпигенетические редакторы."
+      "ru": "Сшивая с dCas9 или nCas9 различные эффекторные домены, учёные создали четыре крупных класса инструментов без внесения DSB: редакторы оснований, прайм-редакторы, транскрипционные регуляторы (CRISPRi/CRISPRa) и эпигенетические редакторы.",
+      "kk": "dCas9 немесе nCas9-ға әртүрлі эффекторлық домендерді біріктіре отырып, ғалымдар DSB енгізбейтін құралдардың төрт ірі класын жасады: негіз редакторлары, прайм-редакторлар, транскрипциялық реттегіштер (CRISPRi/CRISPRa) және эпигенетикалық редакторлар."
     },
     "citations": {
       "en": [
@@ -839,6 +1089,28 @@
         }
       ],
       "ru": [
+        {
+          "id": "komor2016",
+          "doi": "10.1038/nature17946"
+        },
+        {
+          "id": "gaudelli2017",
+          "doi": "10.1038/nature24644"
+        },
+        {
+          "id": "anzalone2019",
+          "doi": "10.1038/s41586-019-1711-4"
+        },
+        {
+          "id": "qi2013",
+          "doi": "10.1016/j.cell.2013.02.022"
+        },
+        {
+          "id": "nunez2021",
+          "doi": "10.1016/j.cell.2021.03.025"
+        }
+      ],
+      "kk": [
         {
           "id": "komor2016",
           "doi": "10.1038/nature17946"
@@ -866,7 +1138,8 @@
     "id": "crispri-crispra",
     "term": {
       "en": "CRISPRi / CRISPRa",
-      "ru": "CRISPRi / CRISPRa"
+      "ru": "CRISPRi / CRISPRa",
+      "kk": "CRISPRi / CRISPRa"
     },
     "source": "theory/05-beyond-the-cut",
     "seeAlso": [
@@ -874,7 +1147,8 @@
     ],
     "definition": {
       "en": "By fusing enzymatic effectors to dCas9 or nCas9, researchers created four major classes of DSB-free tools: base editors, prime editors, transcriptional regulators (CRISPRi/CRISPRa), and epigenetic editors.",
-      "ru": "Сшивая с dCas9 или nCas9 различные эффекторные домены, учёные создали четыре крупных класса инструментов без внесения DSB: редакторы оснований, прайм-редакторы, транскрипционные регуляторы (CRISPRi/CRISPRa) и эпигенетические редакторы."
+      "ru": "Сшивая с dCas9 или nCas9 различные эффекторные домены, учёные создали четыре крупных класса инструментов без внесения DSB: редакторы оснований, прайм-редакторы, транскрипционные регуляторы (CRISPRi/CRISPRa) и эпигенетические редакторы.",
+      "kk": "dCas9 немесе nCas9-ға әртүрлі эффекторлық домендерді біріктіре отырып, ғалымдар DSB енгізбейтін құралдардың төрт ірі класын жасады: негіз редакторлары, прайм-редакторлар, транскрипциялық реттегіштер (CRISPRi/CRISPRa) және эпигенетикалық редакторлар."
     },
     "citations": {
       "en": [
@@ -900,6 +1174,28 @@
         }
       ],
       "ru": [
+        {
+          "id": "komor2016",
+          "doi": "10.1038/nature17946"
+        },
+        {
+          "id": "gaudelli2017",
+          "doi": "10.1038/nature24644"
+        },
+        {
+          "id": "anzalone2019",
+          "doi": "10.1038/s41586-019-1711-4"
+        },
+        {
+          "id": "qi2013",
+          "doi": "10.1016/j.cell.2013.02.022"
+        },
+        {
+          "id": "nunez2021",
+          "doi": "10.1016/j.cell.2021.03.025"
+        }
+      ],
+      "kk": [
         {
           "id": "komor2016",
           "doi": "10.1038/nature17946"
@@ -927,7 +1223,8 @@
     "id": "dcas9",
     "term": {
       "en": "dCas9 (catalytically dead Cas9)",
-      "ru": "dCas9 (каталитически неактивный Cas9)"
+      "ru": "dCas9 (каталитически неактивный Cas9)",
+      "kk": "dCas9 (каталитикалық белсенді емес Cas9)"
     },
     "source": "theory/05-beyond-the-cut",
     "seeAlso": [
@@ -937,7 +1234,8 @@
     ],
     "definition": {
       "en": "To circumvent these constraints, genome engineers repurposed catalytically impaired Cas9 variants—either catalytically dead Cas9 (dCas9), carrying inactivating mutations in both RuvC (D10A) and HNH (H840A) domains, or Cas9 nickase (nCas9), which cleaves only one DNA strand—as programmable DNA-binding platforms.",
-      "ru": "Чтобы преодолеть эти ограничения, исследователи превратили каталитически ослабленные варианты Cas9 — каталитически неактивный dCas9 (с мутациями в обоих доменах: RuvC D10A и HNH H840A) или никазу Cas9 (nCas9), разрезающую только одну цепь ДНК, — в программируемые платформы доставки ферментов."
+      "ru": "Чтобы преодолеть эти ограничения, исследователи превратили каталитически ослабленные варианты Cas9 — каталитически неактивный dCas9 (с мутациями в обоих доменах: RuvC D10A и HNH H840A) или никазу Cas9 (nCas9), разрезающую только одну цепь ДНК, — в программируемые платформы доставки ферментов.",
+      "kk": "Бұл шектеулерді жеңу үшін зерттеушілер Cas9-дың каталитикалық әлсіретілген нұсқаларын — каталитикалық белсенді емес dCas9-ды (екі доменде де мутациялары бар: RuvC D10A және HNH H840A) немесе ДНҚ-ның тек бір тізбегін кесетін Cas9 никазасын (nCas9) — ферменттерді жеткізудің бағдарламаланатын платформаларына айналдырды."
     },
     "citations": {
       "en": [
@@ -951,6 +1249,16 @@
         }
       ],
       "ru": [
+        {
+          "id": "komor2016",
+          "doi": "10.1038/nature17946"
+        },
+        {
+          "id": "qi2013",
+          "doi": "10.1016/j.cell.2013.02.022"
+        }
+      ],
+      "kk": [
         {
           "id": "komor2016",
           "doi": "10.1038/nature17946"

@@ -22,6 +22,22 @@ const names = {
     menu: "Меню",
     language: "Язык",
   },
+  kk: {
+    home: "Басты бет",
+    simulation: "Симуляция",
+    theory: "Теория",
+    applications: "Қолданылуы",
+    analysis: "Талдау",
+    library: "Кітапхана",
+    glossary: "Глоссарий",
+    references: "Әдебиет",
+    about: "Жоба туралы",
+    prompts: "Промпттар",
+    search: "Іздеу",
+    nav: "Навигация",
+    menu: "Мәзір",
+    language: "Тіл",
+  },
   en: {
     home: "Home",
     simulation: "Simulation",
@@ -43,9 +59,8 @@ const primary = ["home", "simulation", "theory", "applications", "analysis"] as 
 const more = ["references", "glossary", "prompts", "about"] as const;
 export function Header({ locale, path }: { locale: Locale; path: string }) {
   const host = useRef<HTMLElement>(null);
-  const ru = locale === "ru";
   const t = names[locale];
-  const prefix = ru ? "/ru" : "";
+  const prefix = locale === "en" ? "" : "/" + locale;
   const section = path.split("/")[1] || "home";
   useEffect(() => {
     const el = host.current!;
@@ -101,10 +116,13 @@ export function Header({ locale, path }: { locale: Locale; path: string }) {
               <Icon name="down" size={14} />
             </summary>
             <div className="drop">
-              <Link href={"/ru" + path} hrefLang="ru" lang="ru" aria-current={ru ? "true" : undefined}>
+              <Link href={"/kk" + path} hrefLang="kk" lang="kk" aria-current={locale === "kk" ? "true" : undefined}>
+                Қазақша
+              </Link>
+              <Link href={"/ru" + path} hrefLang="ru" lang="ru" aria-current={locale === "ru" ? "true" : undefined}>
                 Русский
               </Link>
-              <Link href={path} hrefLang="en" lang="en" aria-current={!ru ? "true" : undefined}>
+              <Link href={path} hrefLang="en" lang="en" aria-current={locale === "en" ? "true" : undefined}>
                 English
               </Link>
             </div>
