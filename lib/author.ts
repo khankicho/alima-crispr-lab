@@ -7,4 +7,4 @@ export const AUTHOR = {
   email: "kanalbaialima@gmail.com",
 } as const;
 
-export const PORTFOLIO_URL = "";
+export const PORTFOLIO_URL = "https://alima-crispr-lab.vercel.app/portfolio/";
