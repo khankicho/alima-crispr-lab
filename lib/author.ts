@@ -8,6 +8,6 @@ export const AUTHOR = {
 } as const;
 
 /** Google Drive folder with the report (DOCX) and slides. Empty = not shown. */
-export const DRIVE_URL = "";
+export const DRIVE_URL = "https://drive.google.com/drive/folders/1tCTbXSG9csGC1lyLPliidHxv3I8j5enk";
 
 export const PORTFOLIO_URL = "https://alima-crispr-lab.vercel.app/portfolio/";
